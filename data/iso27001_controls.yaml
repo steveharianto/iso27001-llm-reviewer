@@ -1,31 +1,1366 @@
 - id: A.5
-  title: Information Security Policies
-  description: Establish and maintain information security policies approved by management and regularly reviewed.
+  theme: A.5
+  theme_name: Organizational Controls
+  is_theme: true
+  title: Organizational Controls
+  description: "Organizational policies, roles, supplier relationships, threat intelligence, asset management, access control, incident management, and compliance."
   key_requirements:
-    - A formal security policy exists.
-    - Policy is approved by management.
-    - Policy is reviewed regularly.
+    - Information security policies and governance responsibilities are formally defined and approved.
+    - Supplier, asset, access, and incident management processes are established and reviewed.
+    - Legal, regulatory, and contractual security obligations are identified and maintained.
+  keywords:
+    - organizational controls
+    - information security governance
+    - security policy framework
+
+- id: A.5.1
+  theme: A.5
+  theme_name: Organizational Controls
+  is_theme: false
+  title: Policies for information security
+  description: "Information security policy and topic-specific policies shall be defined, approved by management, published, communicated to, and acknowledged by relevant personnel and interested parties, and reviewed at planned intervals."
+  key_requirements:
+    - Management approves the overarching information security policy and topic-specific policies.
+    - Policies are communicated to and acknowledged by relevant personnel and interested parties.
+    - Policies are reviewed at planned intervals and upon significant organizational or technical changes.
+  keywords:
+    - information security policy
+    - topic-specific policy
+    - policy review
+    - management approval
+
+- id: A.5.2
+  theme: A.5
+  theme_name: Organizational Controls
+  is_theme: false
+  title: Information security roles and responsibilities
+  description: "Information security roles and responsibilities shall be defined and allocated according to the organization's needs."
+  key_requirements:
+    - Security roles, authorities, and accountability are formally documented and assigned.
+    - Responsibilities cover asset protection, risk management, and specific security processes.
+  keywords:
+    - roles and responsibilities
+    - security accountability
+    - security governance
+
+- id: A.5.3
+  theme: A.5
+  theme_name: Organizational Controls
+  is_theme: false
+  title: Segregation of duties
+  description: "Conflicting duties and conflicting areas of responsibility shall be segregated."
+  key_requirements:
+    - Conflicting operational, approval, and audit responsibilities are separated across individuals or teams.
+    - Compensating monitoring controls exist where full segregation is impractical.
+  keywords:
+    - segregation of duties
+    - separation of duties
+    - conflicting duties
+
+- id: A.5.4
+  theme: A.5
+  theme_name: Organizational Controls
+  is_theme: false
+  title: Management responsibilities
+  description: "Management shall require all personnel to apply information security in accordance with the established information security policy, topic-specific policies, and procedures of the organization."
+  key_requirements:
+    - Management actively enforces adherence to information security policies and procedures.
+    - Personnel are held accountable for following security standards relevant to their roles.
+  keywords:
+    - management responsibilities
+    - management oversight
+    - policy compliance
+
+- id: A.5.5
+  theme: A.5
+  theme_name: Organizational Controls
+  is_theme: false
+  title: Contact with authorities
+  description: "The organization shall establish and maintain contact with relevant authorities."
+  key_requirements:
+    - Contacts with law enforcement, regulatory bodies, and supervisory authorities are maintained.
+    - Escalation criteria and timelines for notifying external authorities are defined.
+  keywords:
+    - contact with authorities
+    - regulatory authorities
+    - law enforcement notification
+
+- id: A.5.6
+  theme: A.5
+  theme_name: Organizational Controls
+  is_theme: false
+  title: Contact with special interest groups
+  description: "The organization shall establish and maintain contact with special interest groups or other specialist security forums and professional associations."
+  key_requirements:
+    - Membership or participation in relevant security forums, CERTs, or ISACs is maintained.
+    - Security advisories and best practices from specialist groups are monitored.
+  keywords:
+    - special interest groups
+    - security forums
+    - professional associations
+
+- id: A.5.7
+  theme: A.5
+  theme_name: Organizational Controls
+  is_theme: false
+  title: Threat intelligence
+  description: "Information relating to information security threats shall be collected and analysed to produce threat intelligence."
+  key_requirements:
+    - Strategic, tactical, and operational threat intelligence is collected from trusted sources.
+    - Threat intelligence is analyzed and integrated into risk assessment and defensive controls.
+  keywords:
+    - threat intelligence
+    - threat feeds
+    - indicators of compromise
+
+- id: A.5.8
+  theme: A.5
+  theme_name: Organizational Controls
+  is_theme: false
+  title: Information security in project management
+  description: "Information security shall be integrated into project management."
+  key_requirements:
+    - Security risks and requirements are evaluated at the start and key milestones of projects.
+    - Security sign-off is required before project deliverables enter production.
+  keywords:
+    - project management
+    - security in projects
+    - project risk assessment
+
+- id: A.5.9
+  theme: A.5
+  theme_name: Organizational Controls
+  is_theme: false
+  title: Inventory of information and other associated assets
+  description: "An inventory of information and other associated assets, including owners, shall be developed and maintained."
+  key_requirements:
+    - A comprehensive inventory of information, software, hardware, and service assets is maintained.
+    - Each asset has an assigned owner and lifecycle tracking.
+  keywords:
+    - asset inventory
+    - asset ownership
+    - associated assets
+
+- id: A.5.10
+  theme: A.5
+  theme_name: Organizational Controls
+  is_theme: false
+  title: Acceptable use of information and other associated assets
+  description: "Rules for the acceptable use and procedures for handling information and other associated assets shall be identified, documented, and implemented."
+  key_requirements:
+    - Acceptable use rules for systems, networks, and information are documented and communicated.
+    - Handling procedures address authorized use, personal use limits, and prohibited activities.
+  keywords:
+    - acceptable use
+    - acceptable use policy
+    - asset handling
+
+- id: A.5.11
+  theme: A.5
+  theme_name: Organizational Controls
+  is_theme: false
+  title: Return of assets
+  description: "Personnel and other interested parties as appropriate shall return all the organization's assets in their possession upon change or termination of their employment, contract, or agreement."
+  key_requirements:
+    - Offboarding checklists mandate return of laptops, badges, tokens, and stored records.
+    - Return of assets is tracked and verified before or at termination completion.
+  keywords:
+    - return of assets
+    - asset return
+    - offboarding equipment
+
+- id: A.5.12
+  theme: A.5
+  theme_name: Organizational Controls
+  is_theme: false
+  title: Classification of information
+  description: "Information shall be classified according to the information security needs of the organization based on confidentiality, integrity, availability, and relevant interested party requirements."
+  key_requirements:
+    - Defined classification tiers (e.g., Public, Internal, Confidential, Restricted) exist.
+    - Classification reflects confidentiality, integrity, availability, and regulatory requirements.
+  keywords:
+    - classification of information
+    - data classification
+    - sensitivity levels
+
+- id: A.5.13
+  theme: A.5
+  theme_name: Organizational Controls
+  is_theme: false
+  title: Labelling of information
+  description: "An appropriate set of procedures for information labelling shall be developed and implemented in accordance with the information classification scheme adopted by the organization."
+  key_requirements:
+    - Electronic and physical assets are labeled consistently according to their classification tier.
+    - Automated or manual metadata labeling rules are documented and enforced.
+  keywords:
+    - labelling of information
+    - information labeling
+    - data labeling
+
+- id: A.5.14
+  theme: A.5
+  theme_name: Organizational Controls
+  is_theme: false
+  title: Information transfer
+  description: "Information transfer rules, procedures, or agreements shall be in place for all types of transfer facilities within the organization and between the organization and other parties."
+  key_requirements:
+    - Secure transfer protocols and encryption standards govern electronic and physical transfers.
+    - Agreements and controls protect sensitive data shared with external parties.
+  keywords:
+    - information transfer
+    - data transfer
+    - secure file transfer
+
+- id: A.5.15
+  theme: A.5
+  theme_name: Organizational Controls
+  is_theme: false
+  title: Access control
+  description: "Rules to control physical and logical access to information and other associated assets shall be established and implemented based on business and information security requirements."
+  key_requirements:
+    - Access control rules enforce least privilege and need-to-know principles.
+    - Both logical and physical access rules align with classification and business requirements.
+  keywords:
+    - access control
+    - least privilege
+    - need-to-know
+
+- id: A.5.16
+  theme: A.5
+  theme_name: Organizational Controls
+  is_theme: false
+  title: Identity management
+  description: "The full life cycle of identities shall be managed."
+  key_requirements:
+    - User and service identities are uniquely provisioned, tracked, and disabled across their lifecycle.
+    - Shared or generic accounts are prohibited or strictly controlled and audited.
+  keywords:
+    - identity management
+    - identity lifecycle
+    - user provisioning
+
+- id: A.5.17
+  theme: A.5
+  theme_name: Organizational Controls
+  is_theme: false
+  title: Authentication information
+  description: "Allocation and management of authentication information shall be controlled by a management process, including advising personnel on appropriate handling of authentication information."
+  key_requirements:
+    - Passwords, keys, and tokens are issued securely and require change upon first use where applicable.
+    - Personnel are instructed on safeguarding credentials and avoiding reuse or sharing.
+  keywords:
+    - authentication information
+    - password policy
+    - credential management
+
+- id: A.5.18
+  theme: A.5
+  theme_name: Organizational Controls
+  is_theme: false
+  title: Access rights
+  description: "Access rights to information and other associated assets shall be provisioned, reviewed, modified, and removed in accordance with the organization's topic-specific policy on and rules for access control."
+  key_requirements:
+    - Access provisioning requires formal owner approval.
+    - Periodic access reviews and prompt revocation on role change or termination are performed.
+  keywords:
+    - access rights
+    - access review
+    - access revocation
+
+- id: A.5.19
+  theme: A.5
+  theme_name: Organizational Controls
+  is_theme: false
+  title: Information security in supplier relationships
+  description: "Processes and procedures shall be defined and implemented to manage the information security risks associated with the use of supplier's products or services."
+  key_requirements:
+    - Supplier risk assessments are conducted prior to onboarding and periodically thereafter.
+    - Controls govern supplier access to organizational systems and data.
+  keywords:
+    - supplier relationships
+    - vendor risk
+    - third-party security
+
+- id: A.5.20
+  theme: A.5
+  theme_name: Organizational Controls
+  is_theme: false
+  title: Addressing information security within supplier agreements
+  description: "Relevant information security requirements shall be established and agreed with each supplier based on the type of supplier relationship."
+  key_requirements:
+    - Contracts and DPAs specify security obligations, breach notification, and audit rights.
+    - Requirements are tailored to the sensitivity of accessed data or services.
+  keywords:
+    - supplier agreements
+    - vendor contracts
+    - security addenda
+
+- id: A.5.21
+  theme: A.5
+  theme_name: Organizational Controls
+  is_theme: false
+  title: Managing information security in the ICT supply chain
+  description: "Processes and procedures shall be defined and implemented to manage the information security risks associated with the ICT products and services supply chain."
+  key_requirements:
+    - Security expectations extend to sub-processors and ICT component provenance.
+    - Software and hardware supply chain integrity risks are assessed and monitored.
+  keywords:
+    - ict supply chain
+    - supply chain security
+    - sub-processors
+
+- id: A.5.22
+  theme: A.5
+  theme_name: Organizational Controls
+  is_theme: false
+  title: "Monitoring, review and change management of supplier services"
+  description: "The organization shall regularly monitor, review, evaluate, and manage change in supplier information security practices and service delivery."
+  key_requirements:
+    - Supplier SLA compliance, audit reports (e.g., SOC 2/ISO 27001), and incidents are reviewed regularly.
+    - Changes to supplier services or sub-contractors undergo security impact review.
+  keywords:
+    - supplier monitoring
+    - supplier review
+    - vendor audit
+
+- id: A.5.23
+  theme: A.5
+  theme_name: Organizational Controls
+  is_theme: false
+  title: Information security for use of cloud services
+  description: "Processes for acquisition, use, management, and exit from cloud services shall be established in accordance with the organization's information security requirements."
+  key_requirements:
+    - Shared responsibility models, tenancy isolation, and cloud configuration baselines are defined.
+    - Cloud exit and data portability/deletion procedures are documented.
+  keywords:
+    - cloud services
+    - cloud security
+    - shared responsibility
+
+- id: A.5.24
+  theme: A.5
+  theme_name: Organizational Controls
+  is_theme: false
+  title: Information security incident management planning and preparation
+  description: "The organization shall plan and prepare for managing information security incidents by defining, establishing, and communicating information security incident management processes, roles, and responsibilities."
+  key_requirements:
+    - A formal incident response plan with defined roles and escalation paths exists.
+    - Incident response procedures are communicated and periodically tested.
+  keywords:
+    - incident management
+    - incident response plan
+    - security incident
+
+- id: A.5.25
+  theme: A.5
+  theme_name: Organizational Controls
+  is_theme: false
+  title: Assessment and decision on information security events
+  description: "The organization shall assess information security events and decide if they are to be categorized as information security incidents."
+  key_requirements:
+    - Triage criteria distinguish routine security events from confirmed security incidents.
+    - Severity classification guides escalation and response actions.
+  keywords:
+    - security events
+    - incident triage
+    - event assessment
+
+- id: A.5.26
+  theme: A.5
+  theme_name: Organizational Controls
+  is_theme: false
+  title: Response to information security incidents
+  description: "Information security incidents shall be responded to in accordance with the documented procedures."
+  key_requirements:
+    - Containment, eradication, recovery, and communication actions follow documented runbooks.
+    - Actions taken during incident response are logged and reviewed.
+  keywords:
+    - incident response
+    - containment and recovery
+    - incident handling
+
+- id: A.5.27
+  theme: A.5
+  theme_name: Organizational Controls
+  is_theme: false
+  title: Learning from information security incidents
+  description: "Knowledge gained from information security incidents shall be used to strengthen and improve the information security controls."
+  key_requirements:
+    - Post-incident reviews or root cause analyses are conducted after incidents.
+    - Remediation actions update controls, training, or detection rules.
+  keywords:
+    - post-incident review
+    - lessons learned
+    - root cause analysis
+
+- id: A.5.28
+  theme: A.5
+  theme_name: Organizational Controls
+  is_theme: false
+  title: Collection of evidence
+  description: "The organization shall establish and implement procedures for the identification, collection, acquisition, and preservation of evidence related to information security events."
+  key_requirements:
+    - Forensic preservation and chain-of-custody procedures are defined for security events.
+    - Evidence integrity is maintained for legal or disciplinary proceedings.
+  keywords:
+    - collection of evidence
+    - chain of custody
+    - digital forensics
+
+- id: A.5.29
+  theme: A.5
+  theme_name: Organizational Controls
+  is_theme: false
+  title: Information security during disruption
+  description: "The organization shall plan how to maintain information security at an appropriate level during disruption."
+  key_requirements:
+    - Security controls remain enforced under degraded or failover operating modes.
+    - Continuity procedures specify security safeguards during crisis operations.
+  keywords:
+    - security during disruption
+    - business disruption
+    - failover security
+
+- id: A.5.30
+  theme: A.5
+  theme_name: Organizational Controls
+  is_theme: false
+  title: ICT readiness for business continuity
+  description: "ICT readiness shall be planned, implemented, maintained, and tested based on business continuity objectives and ICT continuity requirements."
+  key_requirements:
+    - Recovery time objectives (RTO) and recovery point objectives (RPO) are defined for critical ICT systems.
+    - Disaster recovery and ICT continuity plans are tested periodically.
+  keywords:
+    - business continuity
+    - ict readiness
+    - disaster recovery
+
+- id: A.5.31
+  theme: A.5
+  theme_name: Organizational Controls
+  is_theme: false
+  title: "Legal, statutory, regulatory and contractual requirements"
+  description: "Legal, statutory, regulatory, and contractual requirements relevant to information security and the organization's approach to meet these requirements shall be identified, documented, and kept up to date."
+  key_requirements:
+    - A register of applicable laws, regulations, and contractual security obligations is maintained.
+    - Compliance obligations are mapped to organizational controls and owners.
+  keywords:
+    - legal requirements
+    - regulatory compliance
+    - contractual requirements
+
+- id: A.5.32
+  theme: A.5
+  theme_name: Organizational Controls
+  is_theme: false
+  title: Intellectual property rights
+  description: "The organization shall implement appropriate procedures to protect intellectual property rights."
+  key_requirements:
+    - Software licensing compliance and proprietary IP protection procedures are enforced.
+    - Unauthorized copying or distribution of licensed materials is prohibited.
+  keywords:
+    - intellectual property
+    - software licensing
+    - copyright compliance
+
+- id: A.5.33
+  theme: A.5
+  theme_name: Organizational Controls
+  is_theme: false
+  title: Protection of records
+  description: "Records shall be protected from loss, destruction, falsification, unauthorized access, and unauthorized release."
+  key_requirements:
+    - Retention schedules, integrity protections, and secure disposal rules apply to critical records.
+    - Access to legal, financial, and audit records is restricted and logged.
+  keywords:
+    - protection of records
+    - record retention
+    - audit records
+
+- id: A.5.34
+  theme: A.5
+  theme_name: Organizational Controls
+  is_theme: false
+  title: Privacy and protection of personal identifiable information (PII)
+  description: "The organization shall identify and meet the requirements regarding the preservation of privacy and protection of PII according to applicable laws and regulations and contractual requirements."
+  key_requirements:
+    - Privacy policies and data protection procedures govern PII collection, processing, and retention.
+    - Data subject rights and cross-border transfer requirements are addressed.
+  keywords:
+    - privacy
+    - personal identifiable information
+    - pii protection
+    - gdpr
+
+- id: A.5.35
+  theme: A.5
+  theme_name: Organizational Controls
+  is_theme: false
+  title: Independent review of information security
+  description: "The organization's approach to managing information security and its implementation including people, processes, and technologies shall be reviewed independently at planned intervals, or when significant changes occur."
+  key_requirements:
+    - Independent internal or external security audits are conducted at planned intervals.
+    - Audit findings are tracked to remediation by management.
+  keywords:
+    - independent review
+    - security audit
+    - internal audit
+
+- id: A.5.36
+  theme: A.5
+  theme_name: Organizational Controls
+  is_theme: false
+  title: "Compliance with policies, rules and standards for information security"
+  description: "Compliance with the organization's information security policy, topic-specific policies, rules, and standards shall be regularly reviewed."
+  key_requirements:
+    - Technical and procedural compliance checks verify adherence to security policies.
+    - Non-conformities trigger corrective actions and exception tracking.
+  keywords:
+    - policy compliance
+    - compliance review
+    - security standards
+
+- id: A.5.37
+  theme: A.5
+  theme_name: Organizational Controls
+  is_theme: false
+  title: Documented operating procedures
+  description: "Operating procedures for information processing facilities shall be documented and made available to personnel who need them."
+  key_requirements:
+    - Standard operating procedures cover system administration, backups, patching, and monitoring.
+    - Procedures are maintained up to date and accessible to authorized staff.
+  keywords:
+    - operating procedures
+    - standard operating procedures
+    - runbooks
 
 - id: A.6
-  title: Organization of Information Security
-  description: Define roles and responsibilities for information security, ensuring proper oversight and accountability.
+  theme: A.6
+  theme_name: People Controls
+  is_theme: true
+  title: People Controls
+  description: "Ensure employees, contractors, and third-party personnel understand security responsibilities before, during, and after employment."
   key_requirements:
-    - Responsibilities are assigned.
-    - Oversight for security activities exists.
-    - Authority is documented.
+    - Pre-employment screening and terms of employment incorporate security obligations.
+    - Ongoing security awareness training and disciplinary processes are established.
+    - Termination and remote working responsibilities protect organizational assets.
+  keywords:
+    - people controls
+    - human resource security
+    - employee security
+
+- id: A.6.1
+  theme: A.6
+  theme_name: People Controls
+  is_theme: false
+  title: Screening
+  description: "Background verification checks on all candidates to become personnel shall be carried out prior to joining the organization and on an ongoing basis taking into consideration applicable laws, regulations, and ethics."
+  key_requirements:
+    - Identity, employment history, and background verification checks are performed before onboarding.
+    - Screening depth is proportional to business requirements, classification, and perceived risks.
+  keywords:
+    - background screening
+    - background checks
+    - pre-employment verification
+
+- id: A.6.2
+  theme: A.6
+  theme_name: People Controls
+  is_theme: false
+  title: Terms and conditions of employment
+  description: "The employment contractual agreements shall state the personnel's and the organization's responsibilities for information security."
+  key_requirements:
+    - Employment contracts and contractor agreements include confidentiality and NDA clauses.
+    - Post-employment security obligations are explicitly stated and acknowledged.
+  keywords:
+    - terms and conditions of employment
+    - employment contract
+    - confidentiality agreement
+
+- id: A.6.3
+  theme: A.6
+  theme_name: People Controls
+  is_theme: false
+  title: "Information security awareness, education and training"
+  description: "Personnel of the organization and relevant interested parties shall receive appropriate information security awareness, education, and training and regular updates of the organization's information security policy, topic-specific policies, and procedures."
+  key_requirements:
+    - Mandatory security awareness training is completed upon hire and annually thereafter.
+    - Role-specific security training is delivered to technical, administrative, and privileged staff.
+  keywords:
+    - security awareness
+    - security training
+    - education and training
+
+- id: A.6.4
+  theme: A.6
+  theme_name: People Controls
+  is_theme: false
+  title: Disciplinary process
+  description: "A disciplinary process shall be formalized and communicated to take actions against personnel and other relevant interested parties who have committed an information security policy violation."
+  key_requirements:
+    - A formal disciplinary process addresses verified security policy breaches.
+    - Consequences are communicated to personnel and applied consistently.
+  keywords:
+    - disciplinary process
+    - policy violation
+    - disciplinary action
+
+- id: A.6.5
+  theme: A.6
+  theme_name: People Controls
+  is_theme: false
+  title: Responsibilities after termination or change of employment
+  description: "Information security responsibilities and duties that remain valid after termination or change of employment shall be defined, enforced, and communicated to relevant personnel and other interested parties."
+  key_requirements:
+    - Confidentiality, non-disclosure, and access revocation obligations survive termination or role change.
+    - Exit procedures remind departing personnel of ongoing legal and security duties.
+  keywords:
+    - termination responsibilities
+    - change of employment
+    - offboarding
+
+- id: A.6.6
+  theme: A.6
+  theme_name: People Controls
+  is_theme: false
+  title: Confidentiality or non-disclosure agreements
+  description: "Confidentiality or non-disclosure agreements reflecting the organization's needs for the protection of information shall be identified, documented, regularly reviewed, and signed by personnel and other relevant interested parties."
+  key_requirements:
+    - NDAs are executed before granting access to confidential organizational information.
+    - NDA templates are reviewed periodically for legal and regulatory alignment.
+  keywords:
+    - non-disclosure agreement
+    - nda
+    - confidentiality agreement
+
+- id: A.6.7
+  theme: A.6
+  theme_name: People Controls
+  is_theme: false
+  title: Remote working
+  description: "Security measures shall be implemented when personnel are working remotely to protect information accessed, processed, or stored outside the organization's premises."
+  key_requirements:
+    - Remote work policies require VPN/zero-trust access, encrypted devices, and secure home/public network practices.
+    - Physical privacy and unattended device lock rules apply outside corporate offices.
+  keywords:
+    - remote working
+    - teleworking
+    - work from home
+
+- id: A.6.8
+  theme: A.6
+  theme_name: People Controls
+  is_theme: false
+  title: Information security event reporting
+  description: "The organization shall provide a mechanism for personnel to report observed or suspected information security events through appropriate channels in a timely manner."
+  key_requirements:
+    - Clear reporting channels allow employees to report phishing, lost devices, or suspected incidents promptly.
+    - Personnel are trained on what to report and protected from retaliation when reporting in good faith.
+  keywords:
+    - event reporting
+    - report security incident
+    - reporting channel
 
 - id: A.7
-  title: Human Resource Security
-  description: Ensure employees and contractors understand security responsibilities before employment, during employment, and after termination.
+  theme: A.7
+  theme_name: Physical Controls
+  is_theme: true
+  title: Physical Controls
+  description: "Prevent unauthorized physical access, damage, and interference to the organization's information, facilities, and processing assets."
   key_requirements:
-    - Background checks considered.
-    - Security awareness training provided.
-    - Termination security procedures exist.
+    - Physical security perimeters, entry controls, and visitor logging protect facilities.
+    - Equipment siting, cabling, maintenance, and secure disposal safeguard hardware and media.
+  keywords:
+    - physical controls
+    - physical security
+    - facility security
+
+- id: A.7.1
+  theme: A.7
+  theme_name: Physical Controls
+  is_theme: false
+  title: Physical security perimeters
+  description: "Security perimeters shall be defined and used to protect areas that contain information and other associated assets."
+  key_requirements:
+    - Physical boundaries (walls, locked doors, barriers) separate secure areas from public spaces.
+    - Perimeter strength aligns with the sensitivity of hosted assets.
+  keywords:
+    - physical security perimeter
+    - security perimeter
+    - physical boundary
+
+- id: A.7.2
+  theme: A.7
+  theme_name: Physical Controls
+  is_theme: false
+  title: Physical entry
+  description: "Secure areas shall be protected by appropriate entry controls and access points."
+  key_requirements:
+    - Badge/biometric entry controls restrict access to authorized personnel only.
+    - Visitors are authenticated, escorted, and recorded in entry logs.
+  keywords:
+    - physical entry
+    - badge access
+    - visitor log
+
+- id: A.7.3
+  theme: A.7
+  theme_name: Physical Controls
+  is_theme: false
+  title: "Securing offices, rooms and facilities"
+  description: "Physical security for offices, rooms, and facilities shall be designed and implemented."
+  key_requirements:
+    - Sensitive offices, server rooms, and wiring closets are locked and unobtrusive.
+    - Key/credential issuance for secure rooms is controlled and audited.
+  keywords:
+    - securing offices
+    - server room security
+    - locked facilities
+
+- id: A.7.4
+  theme: A.7
+  theme_name: Physical Controls
+  is_theme: false
+  title: Physical security monitoring
+  description: "Premises shall be continuously monitored for unauthorized physical access."
+  key_requirements:
+    - CCTV, intrusion alarms, or security guards monitor critical facilities and entry points.
+    - Physical access alerts and logs are reviewed and retained.
+  keywords:
+    - physical security monitoring
+    - cctv
+    - intrusion alarm
+
+- id: A.7.5
+  theme: A.7
+  theme_name: Physical Controls
+  is_theme: false
+  title: Protecting against physical and environmental threats
+  description: "Protection against physical and environmental threats, such as natural disasters and other intentional or unintentional physical threats to infrastructure, shall be designed and implemented."
+  key_requirements:
+    - Fire suppression, water leak detection, and environmental sensors protect critical equipment.
+    - Risk assessments address flood, seismic, or facility hazard exposure.
+  keywords:
+    - environmental threats
+    - fire suppression
+    - natural disaster protection
+
+- id: A.7.6
+  theme: A.7
+  theme_name: Physical Controls
+  is_theme: false
+  title: Working in secure areas
+  description: "Security measures for working in secure areas shall be designed and implemented."
+  key_requirements:
+    - Unsupervised work and unauthorized recording/photography devices are restricted in secure zones.
+    - Access to secure areas is granted strictly on a need-to-enter basis.
+  keywords:
+    - working in secure areas
+    - secure zones
+    - restricted facility procedures
+
+- id: A.7.7
+  theme: A.7
+  theme_name: Physical Controls
+  is_theme: false
+  title: Clear desk and clear screen
+  description: "Clear desk rules for papers and removable storage media and clear screen rules for information processing facilities shall be defined and appropriately enforced."
+  key_requirements:
+    - Sensitive documents and media are locked away when desks are unattended.
+    - Workstations auto-lock after short idle timeouts and require authentication to unlock.
+  keywords:
+    - clear desk
+    - clear screen
+    - screen lock
+
+- id: A.7.8
+  theme: A.7
+  theme_name: Physical Controls
+  is_theme: false
+  title: Equipment siting and protection
+  description: "Equipment shall be sited securely and protected."
+  key_requirements:
+    - Critical equipment is positioned away from public viewing, environmental hazards, and unauthorized tampering.
+    - Privacy screens or physical locks protect endpoints in shared areas.
+  keywords:
+    - equipment siting
+    - equipment protection
+    - hardware placement
+
+- id: A.7.9
+  theme: A.7
+  theme_name: Physical Controls
+  is_theme: false
+  title: Security of assets off-premises
+  description: "Off-site assets shall be protected."
+  key_requirements:
+    - Laptops, mobile devices, and physical media taken off-site must remain under physical custody and encrypted.
+    - Policies prohibit leaving corporate devices unattended in vehicles or public spaces.
+  keywords:
+    - assets off-premises
+    - off-site equipment
+    - laptop security
+
+- id: A.7.10
+  theme: A.7
+  theme_name: Physical Controls
+  is_theme: false
+  title: Storage media
+  description: "Storage media shall be managed through their life cycle of acquisition, use, transportation, and disposal in accordance with the organization's classification scheme and handling requirements."
+  key_requirements:
+    - Removable media use is restricted, encrypted, and tracked.
+    - Media disposal follows approved sanitization or physical destruction standards.
+  keywords:
+    - storage media
+    - removable media
+    - usb media
+
+- id: A.7.11
+  theme: A.7
+  theme_name: Physical Controls
+  is_theme: false
+  title: Supporting utilities
+  description: "Information processing facilities shall be protected from power failures and other disruptions caused by failures in supporting utilities."
+  key_requirements:
+    - Uninterruptible power supplies (UPS), backup generators, and redundant HVAC/telecom links are maintained.
+    - Supporting utility failover capacity is tested regularly.
+  keywords:
+    - supporting utilities
+    - ups power
+    - backup generator
+
+- id: A.7.12
+  theme: A.7
+  theme_name: Physical Controls
+  is_theme: false
+  title: Cabling security
+  description: "Cables carrying power, data, or supporting information services shall be protected from interception, interference, or damage."
+  key_requirements:
+    - Power and network cabling are routed through secure conduits or locked wiring closets.
+    - Physical inspection detects unauthorized taps or tampering.
+  keywords:
+    - cabling security
+    - network cabling
+    - conduit protection
+
+- id: A.7.13
+  theme: A.7
+  theme_name: Physical Controls
+  is_theme: false
+  title: Equipment maintenance
+  description: "Equipment shall be maintained correctly to ensure availability, integrity, and confidentiality of information."
+  key_requirements:
+    - Maintenance is performed on schedule by authorized personnel only.
+    - Sensitive data is cleared or supervised prior to off-site hardware servicing.
+  keywords:
+    - equipment maintenance
+    - hardware servicing
+    - preventive maintenance
+
+- id: A.7.14
+  theme: A.7
+  theme_name: Physical Controls
+  is_theme: false
+  title: Secure disposal or re-use of equipment
+  description: "Items of equipment containing storage media shall be verified to ensure that any sensitive data and licensed software has been removed or securely overwritten prior to disposal or re-use."
+  key_requirements:
+    - Storage drives are cryptographically erased, wiped (e.g., NIST SP 800-88), or physically shredded prior to disposal or reuse.
+    - Certificates of destruction or sanitization records are retained.
+  keywords:
+    - secure disposal
+    - equipment disposal
+    - data sanitization
 
 - id: A.8
-  title: Asset Management
-  description: Identify organizational assets and define appropriate protection responsibilities.
+  theme: A.8
+  theme_name: Technological Controls
+  is_theme: true
+  title: Technological Controls
+  description: "Technical controls covering endpoints, privileged access, authentication, malware protection, vulnerabilities, backups, logging, networks, cryptography, and secure SDLC."
   key_requirements:
-    - Asset inventory exists.
-    - Owners are assigned.
-    - Acceptable use is defined.
+    - Endpoint, authentication, cryptography, and network security controls protect systems and data.
+    - Vulnerability management, logging, monitoring, and backup capabilities are operational.
+    - Secure development and change management practices govern software and infrastructure.
+  keywords:
+    - technological controls
+    - technical controls
+    - cybersecurity controls
+
+- id: A.8.1
+  theme: A.8
+  theme_name: Technological Controls
+  is_theme: false
+  title: User endpoint devices
+  description: "Information stored on, processed by, or accessible via user endpoint devices shall be protected."
+  key_requirements:
+    - Endpoints enforce full-disk encryption, MDM/EDR management, host firewalls, and automatic patching.
+    - BYOD or unmanaged device access is restricted or isolated.
+  keywords:
+    - user endpoint devices
+    - endpoint security
+    - full-disk encryption
+
+- id: A.8.2
+  theme: A.8
+  theme_name: Technological Controls
+  is_theme: false
+  title: Privileged access rights
+  description: "The allocation and use of privileged access rights shall be restricted and managed."
+  key_requirements:
+    - Administrative and root privileges are granted minimally, separately from daily user accounts, and time-bound where possible.
+    - Privileged actions are logged and periodically reviewed.
+  keywords:
+    - privileged access
+    - administrative access
+    - pam
+
+- id: A.8.3
+  theme: A.8
+  theme_name: Technological Controls
+  is_theme: false
+  title: Information access restriction
+  description: "Access to information and other associated assets shall be restricted in accordance with the established topic-specific policy on access control."
+  key_requirements:
+    - Role-based or attribute-based access controls enforce data segmentation and menu/API restrictions.
+    - Direct access to underlying databases or raw storage is tightly limited.
+  keywords:
+    - information access restriction
+    - role-based access control
+    - rbac
+
+- id: A.8.4
+  theme: A.8
+  theme_name: Technological Controls
+  is_theme: false
+  title: Access to source code
+  description: "Read and write access to source code, development tools, and software libraries shall be appropriately managed."
+  key_requirements:
+    - Source code repositories enforce authenticated access, branch protection, and least privilege.
+    - Access to build pipelines and artifact registries is controlled and audited.
+  keywords:
+    - access to source code
+    - source code repository
+    - code repository access
+
+- id: A.8.5
+  theme: A.8
+  theme_name: Technological Controls
+  is_theme: false
+  title: Secure authentication
+  description: "Secure authentication technologies and procedures shall be implemented based on information access restrictions and the topic-specific policy on access control."
+  key_requirements:
+    - Multi-factor authentication (MFA) is enforced for remote access, cloud consoles, and privileged accounts.
+    - Strong session management, brute-force lockouts, and secure credential transmission are implemented.
+  keywords:
+    - secure authentication
+    - multi-factor authentication
+    - mfa
+    - single sign-on
+
+- id: A.8.6
+  theme: A.8
+  theme_name: Technological Controls
+  is_theme: false
+  title: Capacity management
+  description: "The use of resources shall be monitored and adjusted in line with current and expected capacity requirements."
+  key_requirements:
+    - Compute, storage, memory, and bandwidth utilization are monitored against thresholds.
+    - Capacity forecasting prevents availability degradation or resource exhaustion.
+  keywords:
+    - capacity management
+    - resource utilization
+    - capacity planning
+
+- id: A.8.7
+  theme: A.8
+  theme_name: Technological Controls
+  is_theme: false
+  title: Protection against malware
+  description: "Protection against malware shall be implemented and supported by appropriate user awareness."
+  key_requirements:
+    - Anti-malware / EDR agents are deployed, updated, and active across servers and endpoints.
+    - Email filtering, file scanning, and user phishing awareness complement technical defenses.
+  keywords:
+    - protection against malware
+    - anti-malware
+    - edr
+    - antivirus
+
+- id: A.8.8
+  theme: A.8
+  theme_name: Technological Controls
+  is_theme: false
+  title: Management of technical vulnerabilities
+  description: "Information about technical vulnerabilities of information systems in use shall be obtained, the organization's exposure to such vulnerabilities shall be evaluated, and appropriate measures shall be taken."
+  key_requirements:
+    - Regular vulnerability scanning and patch management SLAs remediate identified weaknesses.
+    - Critical CVEs and dependencies are tracked and prioritized by risk.
+  keywords:
+    - technical vulnerabilities
+    - vulnerability management
+    - patch management
+
+- id: A.8.9
+  theme: A.8
+  theme_name: Technological Controls
+  is_theme: false
+  title: Configuration management
+  description: "Configurations, including security configurations, of hardware, software, services, and networks shall be established, documented, implemented, monitored, and reviewed."
+  key_requirements:
+    - Hardened baseline configurations (e.g., CIS Benchmarks) are defined and enforced.
+    - Configuration drift is monitored and unauthorized modifications are alerted.
+  keywords:
+    - configuration management
+    - security baselines
+    - system hardening
+
+- id: A.8.10
+  theme: A.8
+  theme_name: Technological Controls
+  is_theme: false
+  title: Information deletion
+  description: "Information stored in information systems, devices, or in any other storage media shall be deleted when no longer required."
+  key_requirements:
+    - Retention schedules trigger automated or verified deletion of expired data.
+    - Secure deletion methods ensure data cannot be trivially recovered.
+  keywords:
+    - information deletion
+    - data deletion
+    - data purging
+
+- id: A.8.11
+  theme: A.8
+  theme_name: Technological Controls
+  is_theme: false
+  title: Data masking
+  description: "Data masking shall be used in accordance with the organization's topic-specific policy on access control and other related topic-specific policies, and business requirements, taking applicable legislation into consideration."
+  key_requirements:
+    - Sensitive fields (PII, payment data, credentials) are masked, tokenized, or pseudonymized in UIs, logs, and non-production environments.
+    - Access to unmasked values is strictly restricted.
+  keywords:
+    - data masking
+    - pseudonymization
+    - tokenization
+
+- id: A.8.12
+  theme: A.8
+  theme_name: Technological Controls
+  is_theme: false
+  title: Data leakage prevention
+  description: "Data leakage prevention measures shall be applied to systems, networks, and any other devices that process, store, or transmit sensitive information."
+  key_requirements:
+    - DLP controls monitor and block unauthorized exfiltration via email, web uploads, or removable media.
+    - Sensitive data egress rules align with data classification policies.
+  keywords:
+    - data leakage prevention
+    - dlp
+    - data exfiltration
+
+- id: A.8.13
+  theme: A.8
+  theme_name: Technological Controls
+  is_theme: false
+  title: Information backup
+  description: "Backup copies of information, software, and systems shall be maintained and regularly tested in accordance with the agreed topic-specific policy on backup."
+  key_requirements:
+    - Automated encrypted backups run at defined frequencies with off-site or immutable storage.
+    - Backup restoration is tested periodically to verify data integrity and recovery objectives.
+  keywords:
+    - information backup
+    - backup policy
+    - backup testing
+
+- id: A.8.14
+  theme: A.8
+  theme_name: Technological Controls
+  is_theme: false
+  title: Redundancy of information processing facilities
+  description: "Information processing facilities shall be implemented with redundancy sufficient to meet availability requirements."
+  key_requirements:
+    - High-availability architectures eliminate single points of failure across critical infrastructure.
+    - Failover mechanisms are validated against availability SLAs.
+  keywords:
+    - redundancy
+    - high availability
+    - fault tolerance
+
+- id: A.8.15
+  theme: A.8
+  theme_name: Technological Controls
+  is_theme: false
+  title: Logging
+  description: "Logs that record activities, exceptions, faults, and other relevant events shall be produced, stored, protected, and analysed."
+  key_requirements:
+    - Security, authentication, and administrative audit logs are centrally collected and protected against tampering.
+    - Log retention periods and review/alerting procedures are defined.
+  keywords:
+    - logging
+    - audit logs
+    - log retention
+
+- id: A.8.16
+  theme: A.8
+  theme_name: Technological Controls
+  is_theme: false
+  title: Monitoring activities
+  description: "Networks, systems, and applications shall be monitored for anomalous behaviour and appropriate actions taken to evaluate potential information security incidents."
+  key_requirements:
+    - SIEM or continuous monitoring detects anomalous traffic, privilege abuse, and intrusion indicators.
+    - Alerts trigger documented triage and escalation workflows.
+  keywords:
+    - monitoring activities
+    - security monitoring
+    - siem
+
+- id: A.8.17
+  theme: A.8
+  theme_name: Technological Controls
+  is_theme: false
+  title: Clock synchronization
+  description: "The clocks of information processing systems used by the organization shall be synchronized to approved time sources."
+  key_requirements:
+    - Systems synchronize via authenticated NTP or cloud time services to ensure accurate log correlation.
+    - Clock drift alerts are configured on critical infrastructure.
+  keywords:
+    - clock synchronization
+    - ntp
+    - time synchronization
+
+- id: A.8.18
+  theme: A.8
+  theme_name: Technological Controls
+  is_theme: false
+  title: Use of privileged utility programs
+  description: "The use of utility programs that can be capable of overriding system and application controls shall be restricted and tightly controlled."
+  key_requirements:
+    - Administrative utilities (e.g., database editors, packet sniffers, debuggers) are restricted to authorized personnel.
+    - Execution of privileged utilities is logged and monitored.
+  keywords:
+    - privileged utility programs
+    - system utilities
+    - administrative tools
+
+- id: A.8.19
+  theme: A.8
+  theme_name: Technological Controls
+  is_theme: false
+  title: Installation of software on operational systems
+  description: "Procedures and measures shall be implemented to securely manage software installation on operational systems."
+  key_requirements:
+    - Standard users cannot install unauthorized software on endpoints or production servers.
+    - Approved software allowlists and change approvals govern production deployments.
+  keywords:
+    - installation of software
+    - software allowlisting
+    - unauthorized software
+
+- id: A.8.20
+  theme: A.8
+  theme_name: Technological Controls
+  is_theme: false
+  title: Networks security
+  description: "Networks and network devices shall be secured, managed, and controlled to protect information in systems and applications."
+  key_requirements:
+    - Firewalls, ACLs, intrusion prevention, and secure wireless controls protect network perimeters and internal traffic.
+    - Unused network ports, protocols, and services are disabled.
+  keywords:
+    - networks security
+    - network security
+    - firewall
+
+- id: A.8.21
+  theme: A.8
+  theme_name: Technological Controls
+  is_theme: false
+  title: Security of network services
+  description: "Security mechanisms, service levels, and service requirements of network services shall be identified, implemented, and monitored."
+  key_requirements:
+    - Internal and third-party network services (VPN, DNS, SD-WAN, ISP) meet defined security SLAs.
+    - Network service authentication and encryption requirements are enforced.
+  keywords:
+    - network services
+    - vpn security
+    - network service level
+
+- id: A.8.22
+  theme: A.8
+  theme_name: Technological Controls
+  is_theme: false
+  title: Segregation of networks
+  description: "Groups of information services, users, and information systems shall be segregated in the organization's networks."
+  key_requirements:
+    - Production, development, guest, IoT, and sensitive cardholder/PII networks are segmented via VLANs or security zones.
+    - Inter-zone traffic is explicitly restricted by firewall policy.
+  keywords:
+    - segregation of networks
+    - network segmentation
+    - vlan
+
+- id: A.8.23
+  theme: A.8
+  theme_name: Technological Controls
+  is_theme: false
+  title: Web filtering
+  description: "Access to external websites shall be managed to reduce exposure to malicious content."
+  key_requirements:
+    - DNS filtering or secure web gateways block known malicious, phishing, and policy-prohibited domains.
+    - Web egress controls protect corporate endpoints from drive-by downloads.
+  keywords:
+    - web filtering
+    - dns filtering
+    - url filtering
+
+- id: A.8.24
+  theme: A.8
+  theme_name: Technological Controls
+  is_theme: false
+  title: Use of cryptography
+  description: "Rules for the effective use of cryptography, including cryptographic key management, shall be defined and implemented."
+  key_requirements:
+    - Approved encryption algorithms and minimum key lengths (e.g., AES-256, TLS 1.2/1.3) protect data at rest and in transit.
+    - Cryptographic key generation, storage, rotation, and revocation procedures are enforced.
+  keywords:
+    - cryptography
+    - encryption
+    - key management
+    - tls
+
+- id: A.8.25
+  theme: A.8
+  theme_name: Technological Controls
+  is_theme: false
+  title: Secure development life cycle
+  description: "Rules for the secure development of software and systems shall be established and applied."
+  key_requirements:
+    - Secure coding standards, threat modeling, and peer code reviews are integrated into the SDLC.
+    - Security gates run before release to production.
+  keywords:
+    - secure development
+    - sdlc
+    - secure coding
+
+- id: A.8.26
+  theme: A.8
+  theme_name: Technological Controls
+  is_theme: false
+  title: Application security requirements
+  description: "Information security requirements shall be identified, specified, and approved when developing or acquiring applications."
+  key_requirements:
+    - Input validation, authentication, session security, and error handling requirements are defined for applications.
+    - Security requirements cover both in-house and commercial off-the-shelf software.
+  keywords:
+    - application security
+    - security requirements
+    - owasp
+
+- id: A.8.27
+  theme: A.8
+  theme_name: Technological Controls
+  is_theme: false
+  title: Secure system architecture and engineering principles
+  description: "Principles for engineering secure systems shall be established, documented, maintained, and applied to any information system development activities."
+  key_requirements:
+    - Defense in depth, least privilege, fail-safe defaults, and zero-trust principles guide architecture design.
+    - Architecture reviews validate security posture prior to deployment.
+  keywords:
+    - secure architecture
+    - engineering principles
+    - defense in depth
+
+- id: A.8.28
+  theme: A.8
+  theme_name: Technological Controls
+  is_theme: false
+  title: Secure coding
+  description: "Secure coding principles shall be applied to software development."
+  key_requirements:
+    - Developers follow language-specific secure coding guidelines and avoid known vulnerability classes.
+    - Static analysis (SAST) and dependency scanning check code prior to merge.
+  keywords:
+    - secure coding
+    - static analysis
+    - sast
+
+- id: A.8.29
+  theme: A.8
+  theme_name: Technological Controls
+  is_theme: false
+  title: Security testing in development and acceptance
+  description: "Security testing processes shall be defined and implemented in the development life cycle."
+  key_requirements:
+    - Automated SAST, DAST, dependency checks, and penetration tests validate security prior to acceptance.
+    - Critical findings block release until remediated or formally accepted.
+  keywords:
+    - security testing
+    - penetration testing
+    - dast
+
+- id: A.8.30
+  theme: A.8
+  theme_name: Technological Controls
+  is_theme: false
+  title: Outsourced development
+  description: "The organization shall direct, monitor, and review the activities related to outsourced system development."
+  key_requirements:
+    - Outsourced vendors follow organizational secure coding standards and provide security test evidence.
+    - Delivered code is reviewed, scanned, and verified before acceptance.
+  keywords:
+    - outsourced development
+    - third-party development
+    - vendor code review
+
+- id: A.8.31
+  theme: A.8
+  theme_name: Technological Controls
+  is_theme: false
+  title: "Separation of development, test and production environments"
+  description: "Development, testing, and production environments shall be separated and secured."
+  key_requirements:
+    - Logical or physical isolation separates production from development and staging environments.
+    - Direct developer access to production and use of unmasked production data in lower environments are restricted.
+  keywords:
+    - separation of environments
+    - dev test prod
+    - environment isolation
+
+- id: A.8.32
+  theme: A.8
+  theme_name: Technological Controls
+  is_theme: false
+  title: Change management
+  description: "Changes to information processing facilities and information systems shall be subject to change management procedures."
+  key_requirements:
+    - Changes require risk assessment, testing, approval, and rollback planning prior to production rollout.
+    - Emergency changes follow post-implementation review and documentation.
+  keywords:
+    - change management
+    - change control
+    - release approval
+
+- id: A.8.33
+  theme: A.8
+  theme_name: Technological Controls
+  is_theme: false
+  title: Test information
+  description: "Test information shall be appropriately selected, protected, and managed."
+  key_requirements:
+    - Synthetic or anonymized data is used for testing rather than live sensitive PII.
+    - Any authorized copy of operational data for testing is protected equivalently and purged after testing.
+  keywords:
+    - test information
+    - test data
+    - anonymized data
+
+- id: A.8.34
+  theme: A.8
+  theme_name: Technological Controls
+  is_theme: false
+  title: Protection of information systems during audit testing
+  description: "Audit tests and other assurance activities involving assessment of operational systems shall be planned and agreed between the tester and appropriate management."
+  key_requirements:
+    - Production audit scans and penetration tests are pre-approved, scoped, and scheduled to avoid disruption.
+    - Read-only or time-bound audit access is logged and revoked after the assessment.
+  keywords:
+    - audit testing
+    - assurance activities
+    - audit protection

@@ -2,47 +2,52 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>ISO27001 LLM Reviewer Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISO 27001 LLM Reviewer</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-900">
-  <!-- widen page and use space more efficiently -->
   <div class="max-w-[1400px] mx-auto px-6 py-8">
     <!-- Header -->
-    <header class="mb-8 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+    <header class="mb-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div>
         <h1 class="text-2xl font-semibold tracking-tight">
-          ISO27001 LLM Reviewer <span class="text-sky-600 text-base font-normal">Prototype</span>
+          ISO 27001 LLM Reviewer
         </h1>
         <p class="text-sm text-slate-600 mt-1">
-          Upload your security policy PDF and get ISO27001-style analysis powered by RAG (FastAPI · ChromaDB · OpenRouter).
+          Document-isolated RAG pipeline with deterministic ISO/IEC 27001:2022 control routing and verifiable schema grounding.
         </p>
       </div>
-      <div class="text-xs text-slate-500 text-right">
-        <div>API base:
-          <code class="bg-slate-100 px-2 py-1 rounded border border-slate-200">
+      <div class="flex flex-col items-start sm:items-end gap-1 text-xs text-slate-500">
+        <div>
+          API base:
+          <code class="bg-slate-100 px-2 py-1 rounded border border-slate-200 text-slate-700">
             http://127.0.0.1:8000
           </code>
+        </div>
+        <div id="apiHealthBadge" class="inline-flex items-center gap-1.5 text-[11px] text-slate-500">
+          <span class="h-2 w-2 rounded-full bg-slate-300"></span>
+          Checking API status...
         </div>
       </div>
     </header>
 
-    <!-- make right column wider than left -->
     <main class="grid gap-6 lg:grid-cols-[2fr_3fr]">
-      <!-- Left: Upload + Uploaded policies -->
-      <section class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
-        <h2 class="text-lg font-semibold mb-2 flex items-center gap-2">
-          <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-sky-100 text-sky-700 text-xs font-semibold">1</span>
-          Upload policy document
-        </h2>
-        <p class="text-xs text-slate-600 mb-4">
-          Select your information security / compliance policy in PDF format. It will be indexed so you can ask ISO27001 questions about it.
-        </p>
+      <!-- Left: Upload + Indexed Policies -->
+      <section class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm flex flex-col gap-4">
+        <div>
+          <h2 class="text-lg font-semibold mb-1.5 flex items-center gap-2">
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-sky-100 text-sky-700 text-xs font-semibold">1</span>
+            Upload &amp; manage policies
+          </h2>
+          <p class="text-xs text-slate-600">
+            Upload a policy PDF to index page-tagged chunks into an isolated ChromaDB scope.
+          </p>
+        </div>
 
         <div class="space-y-3">
-          <label class="block text-xs font-medium text-slate-700">
-            Policy PDF
-            <span class="ml-1 text-[11px] text-slate-500">(PDF only)</span>
+          <label for="pdfFile" class="block text-xs font-medium text-slate-700">
+            Policy PDF <span class="text-[11px] text-slate-500">(PDF only)</span>
           </label>
           <input
             type="file"
@@ -59,67 +64,73 @@
 
           <button
             id="ingestBtn"
+            type="button"
             onclick="ingest()"
             class="inline-flex items-center justify-center px-4 py-2 rounded-md text-xs font-medium
                    bg-sky-600 text-white hover:bg-sky-500
-                   disabled:opacity-60 disabled:cursor-not-allowed
-                   transition-colors mt-1"
+                   disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
           >
-            Upload & index policy
+            Upload &amp; index policy
           </button>
+        </div>
 
-          <p class="text-[11px] text-slate-500 mt-1">
-            Each successful upload appears in the list below. You can then select any policy when asking compliance questions.
-          </p>
-
-          <!-- Uploaded policies list -->
-          <div class="mt-4">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-medium text-slate-700">Uploaded policies</span>
+        <!-- Indexed policies list -->
+        <div class="pt-2 border-t border-slate-200">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-medium text-slate-700">Indexed policies</span>
+            <div class="flex items-center gap-2">
               <span class="text-[11px] text-slate-500" id="policyCountLabel">0 policies indexed</span>
-            </div>
-            <div id="policiesList" class="space-y-2">
-              <p class="text-[11px] text-slate-500">
-                No policies uploaded yet. Upload a PDF to see it listed here.
-              </p>
+              <button
+                type="button"
+                onclick="loadDocuments()"
+                class="text-[11px] text-sky-600 hover:text-sky-700 font-medium"
+              >
+                Refresh
+              </button>
             </div>
           </div>
-
-          <!-- Optional raw ingest response -->
-          <details class="mt-3">
-            <summary class="text-[11px] text-slate-500 cursor-pointer select-none">
-              Show last upload details (raw JSON)
-            </summary>
-            <div class="mt-2">
-              <div class="flex items-center justify-between mb-1">
-                <span class="text-xs font-medium text-slate-700">Last ingest response</span>
-                <button
-                  type="button"
-                  onclick="clearBox('ingestResult')"
-                  class="text-[10px] text-slate-500 hover:text-slate-800"
-                >
-                  Clear
-                </button>
-              </div>
-              <pre id="ingestResult" class="text-xs bg-slate-50 border border-slate-200 rounded-md p-3 h-32 overflow-auto text-slate-800 whitespace-pre-wrap break-words"></pre>         
-            </div>
-          </details>
+          <div id="policiesList" class="space-y-2">
+            <p class="text-[11px] text-slate-500">
+              No policies indexed yet. Upload a PDF to see it listed here.
+            </p>
+          </div>
         </div>
+
+        <!-- Optional raw ingest response -->
+        <details class="mt-auto">
+          <summary class="text-[11px] text-slate-500 cursor-pointer select-none">
+            Show last upload response (raw JSON)
+          </summary>
+          <div class="mt-2">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-medium text-slate-700">Last ingest response</span>
+              <button
+                type="button"
+                onclick="clearBox('ingestResult')"
+                class="text-[10px] text-slate-500 hover:text-slate-800"
+              >
+                Clear
+              </button>
+            </div>
+            <pre id="ingestResult" class="text-xs bg-slate-50 border border-slate-200 rounded-md p-3 h-32 overflow-auto text-slate-800 whitespace-pre-wrap break-words"></pre>
+          </div>
+        </details>
       </section>
 
-      <!-- Right: Query + Client-like analysis view -->
+      <!-- Right: Query + Audit + Auditable Schema Output -->
       <section class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm flex flex-col gap-4">
         <div>
-          <h2 class="text-lg font-semibold mb-2 flex items-center gap-2">
+          <h2 class="text-lg font-semibold mb-1.5 flex items-center gap-2">
             <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 text-xs font-semibold">2</span>
-            Ask a compliance question
+            Run compliance review
           </h2>
-          <p class="text-xs text-slate-600 mb-4">
-            Choose a policy you uploaded and ask an ISO27001-style question, for example:
-            <span class="italic text-slate-800">“What does this policy say about ISO27001 A.7 (Human Resource Security)?”</span>
+          <p class="text-xs text-slate-600">
+            Query a single ISO/IEC 27001:2022 control or run a multi-control policy audit with citation verification.
           </p>
+        </div>
 
-          <div class="space-y-3">
+        <div class="space-y-3">
+          <div class="grid gap-3 sm:grid-cols-2">
             <div>
               <label for="policySelect" class="block text-xs font-medium text-slate-700 mb-1">
                 Select policy
@@ -130,66 +141,93 @@
               >
                 <option value="" disabled selected>No policies available yet</option>
               </select>
-              <p class="text-[11px] text-slate-500 mt-1">
-                This list is populated from the uploaded policies on the left.
-              </p>
             </div>
 
             <div>
-              <label for="question" class="block text-xs font-medium text-slate-700 mb-1">
-                Question
+              <label for="controlSelect" class="block text-xs font-medium text-slate-700 mb-1">
+                ISO 27001:2022 control <span class="text-[11px] text-slate-400">(optional override)</span>
               </label>
-              <textarea
-                id="question"
-                placeholder="What does this policy say about ISO27001 A.7?"
-                class="w-full text-sm bg-white border border-slate-300 rounded-md px-3 py-2 text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-emerald-400 focus:border-emerald-400 h-24 resize-none"
-              ></textarea>
+              <select
+                id="controlSelect"
+                class="w-full text-sm bg-white border border-slate-300 rounded-md px-3 py-2 text-slate-800 focus:outline-none focus:ring-1 focus:ring-emerald-400 focus:border-emerald-400"
+              >
+                <option value="">Auto-detect from question</option>
+              </select>
             </div>
+          </div>
 
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="question" class="block text-xs font-medium text-slate-700">
+                Compliance question
+              </label>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="applyQuickPrompt('What does this policy require for A.8.24 cryptography and key management?')" class="text-[10px] px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700">A.8.24 Crypto</button>
+                <button type="button" onclick="applyQuickPrompt('How does this policy cover A.6.3 security awareness training?')" class="text-[10px] px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700">A.6.3 Training</button>
+                <button type="button" onclick="applyQuickPrompt('What incident response procedures are defined in this policy?')" class="text-[10px] px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700">Incident Response</button>
+              </div>
+            </div>
+            <textarea
+              id="question"
+              placeholder="What does this policy say about A.8.5 secure authentication and MFA?"
+              class="w-full text-sm bg-white border border-slate-300 rounded-md px-3 py-2 text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-emerald-400 focus:border-emerald-400 h-20 resize-none"
+            ></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
             <button
               id="queryBtn"
+              type="button"
               onclick="query()"
               class="inline-flex items-center justify-center px-4 py-2 rounded-md text-xs font-medium
                      bg-emerald-600 text-white hover:bg-emerald-500
-                     disabled:opacity-60 disabled:cursor-not-allowed
-                     transition-colors"
+                     disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
             >
-              Run ISO27001 analysis
+              Run control analysis
+            </button>
+            <button
+              id="auditBtn"
+              type="button"
+              onclick="runAudit()"
+              class="inline-flex items-center justify-center px-4 py-2 rounded-md text-xs font-medium
+                     bg-slate-800 text-white hover:bg-slate-700
+                     disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+            >
+              Run multi-control audit (8 core controls)
             </button>
           </div>
         </div>
 
-        <!-- Client-facing analysis view -->
+        <!-- Structured Analysis View -->
         <div class="mt-2 space-y-3">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-slate-700 uppercase tracking-wide">AI policy analysis</span>
+            <span class="text-xs font-semibold text-slate-700 uppercase tracking-wide">Auditable Assessment Output</span>
             <button
               type="button"
               onclick="toggleRaw()"
-              class="text-[10px] text-slate-500 hover:text-slate-800"
+              class="text-[11px] text-slate-500 hover:text-slate-800"
             >
               Toggle raw JSON
             </button>
           </div>
 
-          <!-- Structured Answer -->
-          <div id="answerStructured" class="bg-slate-50 border border-slate-200 rounded-md p-3 text-xs space-y-2">
+          <div id="answerStructured" class="bg-slate-50 border border-slate-200 rounded-md p-3.5 text-xs space-y-3">
             <p class="text-slate-500 text-[11px]">
-              No analysis yet. Upload a policy and run an ISO27001 question to see the result.
+              No analysis yet. Select or upload a policy and run a compliance question or audit.
             </p>
           </div>
 
-          <!-- Retrieved context snippets -->
+          <!-- Retrieved chunks -->
           <div class="bg-slate-50 border border-slate-200 rounded-md p-3 text-xs space-y-2">
-            <div class="flex items-center justify-between mb-1">
-              <span class="font-medium text-slate-700">Retrieved policy snippets</span>
+            <div class="flex items-center justify-between">
+              <span class="font-medium text-slate-700">Retrieved policy chunks</span>
             </div>
-            <div id="contextSnippets" class="space-y-1">
-              <p class="text-slate-500 text-[11px]">Relevant snippets from your policy will appear here.</p>
+            <div id="contextSnippets" class="space-y-1.5">
+              <p class="text-slate-500 text-[11px]">Page-cited chunks retrieved from ChromaDB will appear here.</p>
             </div>
           </div>
 
-          <!-- Raw JSON (for engineers) -->
+          <!-- Raw JSON -->
           <div id="rawContainer" class="bg-slate-50 border border-slate-200 rounded-md p-3 text-xs hidden">
             <div class="flex items-center justify-between mb-1">
               <span class="font-medium text-slate-700">Raw JSON response</span>
@@ -201,22 +239,31 @@
                 Clear
               </button>
             </div>
-            <pre id="queryResultRaw" class="text-xs text-slate-800 max-h-56 overflow-auto whitespace-pre-wrap break-words bg-slate-50 border border-slate-200 rounded-md"></pre>
+            <pre id="queryResultRaw" class="text-xs text-slate-800 max-h-64 overflow-auto whitespace-pre-wrap break-words bg-white border border-slate-200 rounded-md p-2"></pre>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- Status bar -->
     <footer class="mt-6 text-[11px] text-slate-500 flex items-center justify-between">
       <span id="statusText">Ready.</span>
-      <span>Client-facing demo · ISO27001 RAG · FastAPI · ChromaDB · OpenRouter</span>
+      <span>ISO/IEC 27001:2022 Reviewer · FastAPI · ChromaDB · OpenRouter</span>
     </footer>
   </div>
 
   <script>
     const BASE_URL = "http://127.0.0.1:8000";
-    const uploadedPolicies = [];
+    let uploadedPolicies = [];
+
+    function escapeHtml(value) {
+      if (value === null || value === undefined) return "";
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
 
     function setStatus(msg) {
       document.getElementById("statusText").textContent = msg;
@@ -229,14 +276,80 @@
 
     function toggleRaw() {
       const raw = document.getElementById("rawContainer");
-      if (!raw) return;
-      raw.classList.toggle("hidden");
+      if (raw) raw.classList.toggle("hidden");
     }
 
-    function upsertPolicy(policy) {
-      const index = uploadedPolicies.findIndex(p => p.file_id === policy.file_id);
-      if (index === -1) uploadedPolicies.push(policy);
-      else uploadedPolicies[index] = policy;
+    function applyQuickPrompt(text) {
+      document.getElementById("question").value = text;
+      document.getElementById("controlSelect").value = "";
+    }
+
+    function statusBadgeHtml(status) {
+      const styles = {
+        compliant: "bg-emerald-100 text-emerald-800 border-emerald-200",
+        partially_compliant: "bg-amber-100 text-amber-800 border-amber-200",
+        non_compliant: "bg-rose-100 text-rose-800 border-rose-200",
+        insufficient_evidence: "bg-slate-200 text-slate-700 border-slate-300",
+      };
+      const cls = styles[status] || styles.insufficient_evidence;
+      const label = (status || "unknown").replace(/_/g, " ");
+      return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium border ${cls}">${escapeHtml(label)}</span>`;
+    }
+
+    function groundingBadgeHtml(gc) {
+      if (!gc) return "";
+      if (gc.grounded) {
+        return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium border bg-emerald-50 text-emerald-700 border-emerald-200">Grounded (${gc.verified_quotes}/${gc.total_quotes} quotes)</span>`;
+      }
+      return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium border bg-rose-50 text-rose-700 border-rose-200">Ungrounded claims (${gc.verified_quotes}/${gc.total_quotes} verified)</span>`;
+    }
+
+    async function loadHealth() {
+      const badge = document.getElementById("apiHealthBadge");
+      try {
+        const res = await fetch(`${BASE_URL}/health`);
+        if (!res.ok) throw new Error("Unhealthy");
+        const data = await res.json();
+        const dot = data.llm_configured ? "bg-emerald-500" : "bg-amber-500";
+        const llmText = data.llm_configured
+          ? `LLM ready (${escapeHtml(data.model)})`
+          : "API online (OPENROUTER_API_KEY missing)";
+        badge.innerHTML = `<span class="h-2 w-2 rounded-full ${dot}"></span><span>${llmText}</span>`;
+      } catch (_) {
+        badge.innerHTML = `<span class="h-2 w-2 rounded-full bg-rose-500"></span><span>API unreachable at ${escapeHtml(BASE_URL)}</span>`;
+      }
+    }
+
+    async function loadControls() {
+      const select = document.getElementById("controlSelect");
+      try {
+        const res = await fetch(`${BASE_URL}/controls`);
+        if (!res.ok) return;
+        const data = await res.json();
+        const controls = data.controls || [];
+        select.innerHTML = '<option value="">Auto-detect from question</option>';
+        controls.forEach((c) => {
+          const opt = document.createElement("option");
+          opt.value = c.id;
+          opt.textContent = `${c.id} — ${c.title}`;
+          select.appendChild(opt);
+        });
+      } catch (_) {
+        // Ignore when offline
+      }
+    }
+
+    async function loadDocuments(selectedId = null) {
+      try {
+        const res = await fetch(`${BASE_URL}/documents`);
+        if (!res.ok) return;
+        const data = await res.json();
+        uploadedPolicies = data.documents || [];
+        renderUploadedPolicies();
+        updatePolicySelect(selectedId);
+      } catch (_) {
+        // Ignore when API isn't running yet
+      }
     }
 
     function renderUploadedPolicies() {
@@ -244,51 +357,54 @@
       const countLabel = document.getElementById("policyCountLabel");
 
       if (!uploadedPolicies.length) {
-        list.innerHTML = '<p class="text-[11px] text-slate-500">No policies uploaded yet. Upload a PDF to see it listed here.</p>';
+        list.innerHTML = '<p class="text-[11px] text-slate-500">No policies indexed yet. Upload a PDF to see it listed here.</p>';
         countLabel.textContent = "0 policies indexed";
         return;
       }
 
       countLabel.textContent = `${uploadedPolicies.length} polic${uploadedPolicies.length === 1 ? "y" : "ies"} indexed`;
-
-      let html = "";
-      uploadedPolicies.forEach((p) => {
-        html += `
-          <div class="flex items-start gap-3 border border-slate-200 rounded-md px-3 py-2 bg-white">
-            <div class="mt-0.5">
-              <div class="h-8 w-8 flex items-center justify-center rounded-md bg-sky-50 border border-sky-100 text-sky-700 text-xs font-semibold">
+      list.innerHTML = uploadedPolicies
+        .map((p) => {
+          const pageInfo = p.page_count ? ` · ${p.page_count} page${p.page_count === 1 ? "" : "s"}` : "";
+          return `
+            <div class="flex items-start gap-3 border border-slate-200 rounded-md px-3 py-2 bg-white">
+              <div class="mt-0.5 h-8 w-8 flex items-center justify-center rounded-md bg-sky-50 border border-sky-100 text-sky-700 text-xs font-semibold shrink-0">
                 PDF
               </div>
-            </div>
-            <div class="flex-1">
-              <div class="flex items-center justify-between">
-                <div>
-                  <p class="text-xs font-semibold text-slate-800">${p.filename}</p>
-                  <p class="text-[11px] text-slate-500">file_id: <span class="font-mono">${p.file_id}</span></p>
-                </div>
-                <div class="text-right">
-                  <p class="text-[11px] text-slate-500">Chunks: <span class="font-medium text-slate-800">${p.n_chunks}</span></p>
-                  <button
-                    type="button"
-                    onclick="selectPolicy('${p.file_id}')"
-                    class="mt-1 inline-flex items-center justify-center px-2 py-1 rounded border border-slate-300 text-[11px] text-slate-700 hover:bg-slate-100"
-                  >
-                    Use for questions
-                  </button>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <p class="text-xs font-semibold text-slate-800 truncate">${escapeHtml(p.filename)}</p>
+                    <p class="text-[11px] text-slate-500">file_id: <span class="font-mono">${escapeHtml(p.file_id)}</span></p>
+                    <p class="text-[11px] text-slate-500">Chunks: <span class="font-medium text-slate-800">${escapeHtml(p.n_chunks)}</span>${escapeHtml(pageInfo)}</p>
+                  </div>
+                  <div class="flex flex-col items-end gap-1 shrink-0">
+                    <button
+                      type="button"
+                      onclick="selectPolicy('${escapeHtml(p.file_id)}')"
+                      class="px-2 py-1 rounded border border-slate-300 text-[11px] text-slate-700 hover:bg-slate-100"
+                    >
+                      Select
+                    </button>
+                    <button
+                      type="button"
+                      onclick="deletePolicy('${escapeHtml(p.file_id)}')"
+                      class="px-2 py-0.5 rounded text-[10px] text-rose-600 hover:bg-rose-50"
+                    >
+                      Delete
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        `;
-      });
-
-      list.innerHTML = html;
+          `;
+        })
+        .join("");
     }
 
-    function updatePolicySelect() {
+    function updatePolicySelect(preferredId = null) {
       const select = document.getElementById("policySelect");
-      const currentValue = select.value;
-
+      const currentValue = preferredId || select.value;
       select.innerHTML = "";
 
       if (!uploadedPolicies.length) {
@@ -305,13 +421,13 @@
       placeholder.value = "";
       placeholder.disabled = true;
       placeholder.selected = !currentValue;
-      placeholder.textContent = "Choose a policy…";
+      placeholder.textContent = "Choose a policy...";
       select.appendChild(placeholder);
 
       uploadedPolicies.forEach((p) => {
         const opt = document.createElement("option");
         opt.value = p.file_id;
-        opt.textContent = `${p.filename} (${p.file_id})`;
+        opt.textContent = `${p.filename} (${p.n_chunks} chunks)`;
         if (p.file_id === currentValue) {
           placeholder.selected = false;
           opt.selected = true;
@@ -321,110 +437,182 @@
     }
 
     function selectPolicy(fileId) {
-      const select = document.getElementById("policySelect");
-      select.value = fileId;
+      document.getElementById("policySelect").value = fileId;
+      setStatus(`Selected policy '${fileId}'.`);
     }
 
-    function renderAnswerStructured(data) {
+    async function deletePolicy(fileId) {
+      setStatus(`Deleting '${fileId}'...`);
+      try {
+        const res = await fetch(`${BASE_URL}/documents/${encodeURIComponent(fileId)}`, {
+          method: "DELETE",
+        });
+        if (!res.ok) {
+          const err = await res.json();
+          setStatus(`Delete failed: ${err.detail || res.status}`);
+          return;
+        }
+        await loadDocuments();
+        setStatus(`Deleted policy '${fileId}'.`);
+      } catch (err) {
+        setStatus(`Error deleting policy: ${err}`);
+      }
+    }
+
+    function renderQueryResponse(data) {
       const container = document.getElementById("answerStructured");
       const snippetsContainer = document.getElementById("contextSnippets");
-      container.innerHTML = "";
-      snippetsContainer.innerHTML = "";
 
-      if (!data || !data.answer) {
+      if (!data) {
         container.innerHTML = '<p class="text-slate-500 text-[11px]">No analysis available.</p>';
-        snippetsContainer.innerHTML = '<p class="text-[11px] text-slate-500">No context snippets retrieved.</p>';
+        snippetsContainer.innerHTML = '<p class="text-[11px] text-slate-500">No context chunks retrieved.</p>';
         return;
       }
 
-      const answer = data.answer;
-      const chunks = data.chunks_used || [];
-      let summary = "";
-      let fragmentsBlock = "";
-      let missing = "";
+      const controlLabel = data.control_id
+        ? `${data.control_id}${data.control_title ? " — " + data.control_title : ""}`
+        : "Unscoped policy query";
+      const routingLabel = data.retrieval ? data.retrieval.routing_method : "unknown";
 
-      const parts = answer.split("Relevant text fragments:");
-      if (parts.length > 1) {
-        summary = parts[0].replace("Summary:", "").trim();
-        const second = parts[1];
-        const parts2 = second.split("Potential missing items:");
-        fragmentsBlock = (parts2[0] || "").trim();
-        missing = (parts2[1] || "").replace(/^[:\s]+/, "").trim();
-      } else {
-        summary = answer.trim();
-      }
-
-      const fragments = [];
-      if (fragmentsBlock) {
-        fragmentsBlock.split("\n").forEach((line) => {
-          const trimmed = line.trim();
-          if (trimmed.startsWith("-")) fragments.push(trimmed.replace(/^-+\s*/, ""));
-        });
-      }
-
-      let html = "";
-
-      html += `
-        <div class="space-y-1">
-          <div class="flex items-center gap-2">
-            <span class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-semibold">✓</span>
-            <span class="text-xs font-semibold text-slate-800">Summary</span>
+      let html = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200">
+          <div>
+            <div class="text-xs font-semibold text-slate-800">${escapeHtml(controlLabel)}</div>
+            <div class="text-[10px] text-slate-500">
+              Routing: <span class="font-mono">${escapeHtml(routingLabel)}</span>
+              · Scope: <span class="font-mono">${escapeHtml(data.file_id)}</span>
+            </div>
           </div>
-          <p class="text-[11px] text-slate-800 leading-relaxed">${summary || "No summary detected."}</p>
+          <div class="flex flex-wrap items-center gap-1.5">
+            ${statusBadgeHtml(data.compliance_status)}
+            ${groundingBadgeHtml(data.grounding_check)}
+          </div>
+        </div>
+
+        <div class="space-y-1">
+          <div class="text-xs font-semibold text-slate-800">Summary</div>
+          <p class="text-[11px] text-slate-800 leading-relaxed">${escapeHtml(data.summary)}</p>
         </div>
       `;
 
-      html += `
-        <div class="space-y-1 pt-2 border-t border-slate-200 mt-2">
-          <div class="flex items-center gap-2">
-            <span class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-sky-100 text-sky-700 text-[10px] font-semibold">§</span>
-            <span class="text-xs font-semibold text-slate-800">Relevant text fragments</span>
-          </div>
-      `;
-
-      if (!fragments.length || (fragments.length === 1 && fragments[0].toLowerCase().startsWith("none"))) {
-        html += `<p class="text-[11px] text-slate-500">No specific fragments were identified for this question.</p>`;
+      // Evidence items
+      html += `<div class="space-y-1.5 pt-2 border-t border-slate-200">
+        <div class="text-xs font-semibold text-slate-800">Verified Evidence Quotes</div>`;
+      const evidence = data.evidence || [];
+      if (!evidence.length) {
+        html += `<p class="text-[11px] text-slate-500">No verbatim quotes returned.</p>`;
       } else {
-        html += `<ul class="list-disc ml-4 space-y-1">`;
-        fragments.forEach((f) => {
-          html += `<li class="text-[11px] text-slate-800 leading-relaxed">"${f}"</li>`;
+        html += `<div class="space-y-1.5">`;
+        evidence.forEach((ev) => {
+          const borderCls = ev.verified ? "border-emerald-200 bg-white" : "border-rose-200 bg-rose-50";
+          const citation = ev.verified
+            ? `Page ${ev.page ?? "?"} · ${ev.chunk_id || ""} (${ev.match_type})`
+            : "Ungrounded — not found in retrieved chunks";
+          html += `
+            <div class="border ${borderCls} rounded-md p-2">
+              <p class="text-[11px] text-slate-800 italic">"${escapeHtml(ev.quote)}"</p>
+              <p class="text-[10px] ${ev.verified ? "text-emerald-700" : "text-rose-700"} mt-1 font-medium">${escapeHtml(citation)}</p>
+            </div>
+          `;
+        });
+        html += `</div>`;
+      }
+      html += `</div>`;
+
+      // Missing items
+      const missing = data.missing_items || [];
+      html += `<div class="space-y-1 pt-2 border-t border-slate-200">
+        <div class="text-xs font-semibold text-slate-800">Missing Items / Gaps</div>`;
+      if (!missing.length) {
+        html += `<p class="text-[11px] text-slate-500">No missing requirements flagged.</p>`;
+      } else {
+        html += `<ul class="list-disc ml-4 space-y-0.5">`;
+        missing.forEach((m) => {
+          html += `<li class="text-[11px] text-slate-800">${escapeHtml(m)}</li>`;
         });
         html += `</ul>`;
       }
       html += `</div>`;
 
-      html += `
-        <div class="space-y-1 pt-2 border-t border-slate-200 mt-2">
-          <div class="flex items-center gap-2">
-            <span class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-amber-100 text-amber-700 text-[10px] font-semibold">!</span>
-            <span class="text-xs font-semibold text-slate-800">Potential gaps vs ISO27001</span>
-          </div>
-      `;
-
-      if (!missing || missing.toLowerCase().startsWith("not enough information")) {
-        html += `<p class="text-[11px] text-slate-500">The system could not confidently identify specific gaps based on the current context.</p>`;
-      } else {
-        html += `<p class="text-[11px] text-slate-800 leading-relaxed">${missing}</p>`;
+      // Grounding warnings
+      const warnings = (data.grounding_check && data.grounding_check.warnings) || [];
+      if (warnings.length) {
+        html += `<div class="pt-2 border-t border-slate-200 text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded p-2">
+          <span class="font-semibold">Grounding notes:</span> ${escapeHtml(warnings.join(" "))}
+        </div>`;
       }
-      html += `</div>`;
 
       container.innerHTML = html;
 
+      // Retrieved chunks
+      const chunks = data.chunks_used || [];
       if (!chunks.length) {
-        snippetsContainer.innerHTML = '<p class="text-[11px] text-slate-500">No context snippets retrieved for this question.</p>';
+        snippetsContainer.innerHTML = '<p class="text-[11px] text-slate-500">No context chunks retrieved.</p>';
       } else {
-        let ctxHtml = "";
-        chunks.forEach((chunk, idx) => {
-          const pageLabel = chunk.page != null ? `Page ${chunk.page}` : `Snippet ${idx + 1}`;
-          ctxHtml += `
-            <div class="border border-slate-200 rounded-md px-2 py-1.5 bg-white">
-              <div class="text-[10px] text-slate-500 mb-0.5">${pageLabel}</div>
-              <div class="text-[11px] text-slate-800">${chunk.snippet}</div>
-            </div>
-          `;
-        });
-        snippetsContainer.innerHTML = ctxHtml;
+        snippetsContainer.innerHTML = chunks
+          .map((chunk) => {
+            const pageLabel = chunk.page != null ? `Page ${chunk.page}` : "Page ?";
+            const scoreLabel = chunk.score != null ? ` · score ${chunk.score}` : "";
+            return `
+              <div class="border border-slate-200 rounded-md px-2.5 py-2 bg-white">
+                <div class="text-[10px] text-slate-500 mb-0.5 font-mono">
+                  ${escapeHtml(pageLabel)} · ${escapeHtml(chunk.chunk_id)}${escapeHtml(scoreLabel)}
+                </div>
+                <div class="text-[11px] text-slate-800">${escapeHtml(chunk.snippet)}</div>
+              </div>
+            `;
+          })
+          .join("");
       }
+    }
+
+    function renderAuditResponse(data) {
+      const container = document.getElementById("answerStructured");
+      const snippetsContainer = document.getElementById("contextSnippets");
+      const s = data.summary;
+
+      let html = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200">
+          <div>
+            <div class="text-xs font-semibold text-slate-800">Multi-Control Audit Summary (${escapeHtml(data.file_id)})</div>
+            <div class="text-[10px] text-slate-500">
+              ${s.total_controls} controls evaluated · ${s.grounded_controls}/${s.total_controls} fully grounded (${Math.round((s.overall_grounding_rate || 0) * 100)}%)
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-[10px]">
+            <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Compliant: ${s.compliant}</span>
+            <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800">Partial: ${s.partially_compliant}</span>
+            <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800">Non-compliant: ${s.non_compliant}</span>
+            <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700">Insufficient: ${s.insufficient_evidence}</span>
+          </div>
+        </div>
+        <div class="space-y-2">
+      `;
+
+      (data.results || []).forEach((r) => {
+        const evidencePages = (r.evidence || [])
+          .filter((e) => e.verified && e.page != null)
+          .map((e) => `p.${e.page}`);
+        const pageStr = evidencePages.length ? `Citations: ${[...new Set(evidencePages)].join(", ")}` : "No verified citations";
+
+        html += `
+          <div class="border border-slate-200 rounded-md p-2.5 bg-white space-y-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-slate-800">${escapeHtml(r.control_id)} — ${escapeHtml(r.control_title || "")}</span>
+              <div class="flex items-center gap-1.5">
+                ${statusBadgeHtml(r.compliance_status)}
+                ${groundingBadgeHtml(r.grounding_check)}
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-700">${escapeHtml(r.summary)}</p>
+            <p class="text-[10px] text-slate-500">${escapeHtml(pageStr)}</p>
+          </div>
+        `;
+      });
+
+      html += `</div>`;
+      container.innerHTML = html;
+      snippetsContainer.innerHTML = '<p class="text-[11px] text-slate-500">Audit mode aggregates retrieved chunks per control; inspect raw JSON for per-control chunk lists.</p>';
     }
 
     async function ingest() {
@@ -437,9 +625,8 @@
         return;
       }
 
-      const file = fileInput.files[0];
       const formData = new FormData();
-      formData.append("file", file);
+      formData.append("file", fileInput.files[0]);
 
       btn.disabled = true;
       setStatus("Uploading and indexing policy...");
@@ -450,28 +637,16 @@
           method: "POST",
           body: formData,
         });
-
         const data = await res.json();
+        out.textContent = JSON.stringify(data, null, 2);
 
         if (!res.ok) {
-          out.textContent = JSON.stringify(data, null, 2);
-          setStatus("Ingest failed.");
+          setStatus(`Ingest failed: ${data.detail || res.status}`);
           return;
         }
 
-        out.textContent = JSON.stringify(data, null, 2);
-
-        if (data.file_id && data.filename) {
-          upsertPolicy({
-            file_id: data.file_id,
-            filename: data.filename,
-            n_chunks: data.n_chunks ?? 0,
-          });
-          renderUploadedPolicies();
-          updatePolicySelect();
-        }
-
-        setStatus("Policy indexed successfully.");
+        await loadDocuments(data.file_id);
+        setStatus(`Policy '${data.file_id}' indexed (${data.n_chunks} chunks across ${data.page_count} pages).`);
       } catch (err) {
         out.textContent = String(err);
         setStatus("Network / server error during ingest.");
@@ -481,18 +656,14 @@
     }
 
     async function query() {
-      const select = document.getElementById("policySelect");
-      const fileId = select.value.trim();
+      const fileId = document.getElementById("policySelect").value.trim();
+      const controlId = document.getElementById("controlSelect").value.trim() || null;
       const question = document.getElementById("question").value.trim();
       const btn = document.getElementById("queryBtn");
       const rawOut = document.getElementById("queryResultRaw");
 
-      if (!uploadedPolicies.length) {
-        alert("Upload at least one policy first.");
-        return;
-      }
       if (!fileId) {
-        alert("Please choose a policy from the list.");
+        alert("Please select an indexed policy first.");
         return;
       }
       if (!question) {
@@ -501,35 +672,83 @@
       }
 
       btn.disabled = true;
-      setStatus("Running analysis...");
+      setStatus("Running control analysis...");
       rawOut.textContent = "";
 
       try {
+        const payload = { file_id: fileId, question };
+        if (controlId) payload.control_id = controlId;
+
         const res = await fetch(`${BASE_URL}/query`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ file_id: fileId, question }),
+          body: JSON.stringify(payload),
         });
-
         const data = await res.json();
         rawOut.textContent = JSON.stringify(data, null, 2);
 
         if (!res.ok) {
-          setStatus("Analysis failed.");
-          renderAnswerStructured(null);
+          setStatus(`Analysis failed: ${data.detail || res.status}`);
+          renderQueryResponse(null);
           return;
         }
 
-        renderAnswerStructured(data);
+        renderQueryResponse(data);
         setStatus("Analysis completed.");
       } catch (err) {
         rawOut.textContent = String(err);
-        renderAnswerStructured(null);
+        renderQueryResponse(null);
         setStatus("Network / server error during query.");
       } finally {
         btn.disabled = false;
       }
     }
+
+    async function runAudit() {
+      const fileId = document.getElementById("policySelect").value.trim();
+      const btn = document.getElementById("auditBtn");
+      const rawOut = document.getElementById("queryResultRaw");
+
+      if (!fileId) {
+        alert("Please select an indexed policy first.");
+        return;
+      }
+
+      btn.disabled = true;
+      setStatus(`Running multi-control audit on '${fileId}'...`);
+      rawOut.textContent = "";
+
+      try {
+        const res = await fetch(`${BASE_URL}/audit`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ file_id: fileId }),
+        });
+        const data = await res.json();
+        rawOut.textContent = JSON.stringify(data, null, 2);
+
+        if (!res.ok) {
+          setStatus(`Audit failed: ${data.detail || res.status}`);
+          renderQueryResponse(null);
+          return;
+        }
+
+        renderAuditResponse(data);
+        setStatus("Multi-control audit completed.");
+      } catch (err) {
+        rawOut.textContent = String(err);
+        renderQueryResponse(null);
+        setStatus("Network / server error during audit.");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadHealth();
+      loadControls();
+      loadDocuments();
+    });
   </script>
 </body>
 </html>
