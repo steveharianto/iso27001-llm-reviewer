@@ -1,259 +1,1063 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ISO 27001 LLM Reviewer</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>ISO 27001 Reviewer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --paper: #f4f1ea;
+      --sheet: #fbfaf7;
+      --ink: #15171a;
+      --ink-secondary: #3f434a;
+      --ink-muted: #676b73;
+      --rule: #d5d0c5;
+      --rule-strong: #15171a;
+      --hover: #ebe7de;
+
+      --brand: #1b365d;
+      --brand-hover: #142947;
+      --brand-tint: #eef2f7;
+      --brand-border: #c5d1e2;
+
+      --ok: #166534;
+      --ok-bg: #eef6f0;
+      --ok-border: #b8d8c2;
+
+      --partial: #92400e;
+      --partial-bg: #faf3e8;
+      --partial-border: #e5c9a1;
+
+      --fail: #991b1b;
+      --fail-bg: #f9eded;
+      --fail-border: #e2b8b8;
+
+      --neutral: #2f5d6b;
+      --neutral-bg: #edf4f6;
+      --neutral-border: #bdd2d9;
+
+      --muted-ink: #676b73;
+      --muted-bg: #f1efe9;
+      --muted-border: #d5d0c5;
+
+      --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--sans);
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .shell {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 2.25rem 1.5rem 4rem;
+    }
+
+    /* Masthead */
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--brand);
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.7rem;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .brand .std {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: var(--brand);
+      background: var(--brand-tint);
+      border: 1px solid var(--brand-border);
+      padding: 0.14rem 0.45rem;
+      border-radius: 2px;
+      letter-spacing: 0.04em;
+    }
+
+    .masthead-right {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .health {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--neutral-border);
+      flex-shrink: 0;
+    }
+
+    .dot.ok { background: var(--ok); }
+    .dot.warn { background: var(--partial); }
+    .dot.err { background: var(--fail); }
+
+    .text-btn {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 0.25rem 0.45rem;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+
+    .text-btn:hover {
+      color: var(--ink);
+      border-color: var(--rule);
+      background: var(--sheet);
+    }
+
+    /* Hidden API config bar */
+    .api-bar {
+      display: none;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+    }
+
+    .api-bar.open {
+      display: flex;
+    }
+
+    .api-bar label {
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .api-bar input {
+      flex: 1;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      padding: 0.32rem 0.55rem;
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      color: var(--ink);
+    }
+
+    /* Active Policy Strip */
+    .policy-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--rule);
+      flex-wrap: wrap;
+    }
+
+    .policy-active {
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      min-width: 0;
+      padding-left: 0.65rem;
+      border-left: 2.5px solid var(--brand);
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .policy-name {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .policy-meta {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .policy-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Policy Drawer */
+    .policy-drawer {
+      display: none;
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      border-top: none;
+      padding: 1rem 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .policy-drawer.open {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 720px) {
+      .policy-drawer.open {
+        grid-template-columns: 1.3fr 1fr;
+      }
+    }
+
+    .drawer-title {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      margin-bottom: 0.55rem;
+    }
+
+    .policy-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--rule);
+    }
+
+    .policy-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.5rem 0.45rem;
+      border-bottom: 1px solid var(--rule);
+      cursor: pointer;
+    }
+
+    .policy-row:hover {
+      background: var(--hover);
+    }
+
+    .policy-row.selected {
+      background: #eae6dc;
+    }
+
+    .policy-row-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .policy-row-name {
+      font-size: 0.85rem;
+      font-weight: 500;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .policy-row-meta {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+    }
+
+    .del-btn {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      background: transparent;
+      border: none;
+      padding: 0.2rem 0.35rem;
+      cursor: pointer;
+    }
+
+    .del-btn:hover {
+      color: var(--fail);
+      text-decoration: underline;
+    }
+
+    .upload-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .file-input {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      padding: 0.55rem;
+      border: 1px dashed var(--rule);
+      background: var(--paper);
+      border-radius: 2px;
+      color: var(--ink-secondary);
+      width: 100%;
+    }
+
+    .file-input::file-selector-button {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.28rem 0.65rem;
+      margin-right: 0.6rem;
+      border: 1px solid var(--ink);
+      background: var(--sheet);
+      color: var(--ink);
+      border-radius: 2px;
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.48rem 0.95rem;
+      border-radius: 2px;
+      cursor: pointer;
+      border: 1px solid var(--ink);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: var(--sheet);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--brand-hover);
+      border-color: var(--brand-hover);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--rule-strong);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--hover);
+    }
+
+    .btn-sm {
+      font-size: 0.76rem;
+      padding: 0.34rem 0.72rem;
+    }
+
+    /* Workbench */
+    .workbench {
+      padding: 1.75rem 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .workbench-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .control-select {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--ink);
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      padding: 0.36rem 0.6rem;
+      max-width: 100%;
+    }
+
+    .presets {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .preset-chip {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--ink-secondary);
+      background: transparent;
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      padding: 0.22rem 0.52rem;
+      cursor: pointer;
+    }
+
+    .preset-chip:hover {
+      border-color: var(--ink);
+      background: var(--sheet);
+    }
+
+    .question-input {
+      width: 100%;
+      min-height: 86px;
+      resize: vertical;
+      font-family: var(--sans);
+      font-size: 0.96rem;
+      line-height: 1.5;
+      color: var(--ink);
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      padding: 0.85rem 1rem;
+    }
+
+    .question-input::placeholder {
+      color: #8b8f96;
+    }
+
+    .question-input:focus,
+    .control-select:focus,
+    .api-bar input:focus {
+      outline: none;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 1px var(--brand-border);
+    }
+
+    .action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .action-buttons {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .inline-status {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    .inline-status.error {
+      color: var(--fail);
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      display: none;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-top: 0.25rem;
+    }
+
+    .progress-wrap.active {
+      display: flex;
+    }
+
+    .progress-track {
+      position: relative;
+      width: 100%;
+      height: 2px;
+      background: var(--rule);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--brand);
+      transition: width 0.28s ease;
+    }
+
+    .progress-wrap.indeterminate .progress-fill {
+      position: absolute;
+      width: 32%;
+      transition: none;
+      animation: indeterminate-slide 1.25s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes indeterminate-slide {
+      0% { left: -32%; }
+      100% { left: 100%; }
+    }
+
+    .progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    .progress-time {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .audit-row.pending {
+      opacity: 0.45;
+    }
+
+    .audit-row-error {
+      grid-column: 1 / -1;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--fail);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .progress-wrap.indeterminate .progress-fill {
+        animation: none;
+        left: 0;
+        width: 100%;
+        opacity: 0.5;
+      }
+      .progress-fill {
+        transition: none;
+      }
+    }
+
+    /* Assessment Sheet (hidden until first run) */
+    .dossier {
+      display: none;
+      margin-top: 2.25rem;
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      border-top: 2.5px solid var(--brand);
+    }
+
+    .dossier.visible {
+      display: block;
+    }
+
+    .dossier-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.25rem 1.4rem;
+      border-bottom: 1px solid var(--rule);
+      flex-wrap: wrap;
+    }
+
+    .control-heading {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .control-id {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+    }
+
+    .control-title {
+      font-size: 1.08rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .stamps {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .stamp {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.24rem 0.58rem;
+      border-radius: 2px;
+      border: 1px solid;
+      white-space: nowrap;
+    }
+
+    .stamp-compliant { color: var(--ok); background: var(--ok-bg); border-color: var(--ok-border); }
+    .stamp-partially_compliant { color: var(--partial); background: var(--partial-bg); border-color: var(--partial-border); }
+    .stamp-non_compliant { color: var(--fail); background: var(--fail-bg); border-color: var(--fail-border); }
+    .stamp-insufficient_evidence { color: var(--neutral); background: var(--neutral-bg); border-color: var(--neutral-border); }
+    .stamp-queued { color: var(--muted-ink); background: var(--muted-bg); border-color: var(--muted-border); }
+
+    .tally-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .tally-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .tally-dot.ok { background: var(--ok); }
+    .tally-dot.partial { background: var(--partial); }
+    .tally-dot.fail { background: var(--fail); }
+    .tally-dot.neutral { background: var(--neutral); }
+
+    .audit-row.status-compliant { border-left: 2px solid var(--ok-border); padding-left: 0.75rem; }
+    .audit-row.status-partially_compliant { border-left: 2px solid var(--partial-border); padding-left: 0.75rem; }
+    .audit-row.status-non_compliant { border-left: 2px solid var(--fail-border); padding-left: 0.75rem; }
+    .audit-row.status-insufficient_evidence { border-left: 2px solid var(--neutral-border); padding-left: 0.75rem; }
+
+    .stamp-grounded { color: var(--ok); background: transparent; border-color: var(--ok-border); }
+    .stamp-ungrounded { color: var(--fail); background: var(--fail-bg); border-color: var(--fail-border); }
+
+    .dossier-body {
+      padding: 1.3rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .block-label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .summary-text {
+      font-size: 0.94rem;
+      line-height: 1.62;
+      color: var(--ink);
+      max-width: 72ch;
+    }
+
+    .evidence-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .quote-card {
+      border-left: 2.5px solid var(--ok);
+      padding: 0.15rem 0 0.15rem 0.95rem;
+    }
+
+    .quote-card.ungrounded {
+      border-left-color: var(--fail);
+      background: var(--fail-bg);
+      padding: 0.55rem 0.85rem;
+    }
+
+    .quote-text {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    .quote-meta {
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      color: var(--ok);
+      margin-top: 0.25rem;
+    }
+
+    .quote-card.ungrounded .quote-meta {
+      color: var(--fail);
+    }
+
+    .gap-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .gap-list li {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      padding-left: 0.95rem;
+      position: relative;
+    }
+
+    .gap-list li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--ink-muted);
+    }
+
+    .empty-note {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    /* Multi-control Audit Table */
+    .tally-bar {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      color: var(--ink-secondary);
+    }
+
+    .audit-table {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--rule);
+    }
+
+    .audit-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.5rem 1rem;
+      padding: 0.95rem 0;
+      border-bottom: 1px solid var(--rule);
+      align-items: start;
+    }
+
+    .audit-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .audit-row-title {
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .audit-row-id {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-right: 0.4rem;
+    }
+
+    .audit-row-summary {
+      grid-column: 1 / -1;
+      font-size: 0.87rem;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    .audit-row-pages {
+      grid-column: 1 / -1;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+    }
+
+    .warning-note {
+      font-size: 0.84rem;
+      color: var(--partial);
+      background: var(--partial-bg);
+      border: 1px solid var(--partial-border);
+      padding: 0.6rem 0.85rem;
+      border-radius: 2px;
+    }
+
+    /* Footer Drawers inside Dossier */
+    .dossier-foot {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--rule);
+      background: #f5f2eb;
+    }
+
+    .dossier-foot details {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .dossier-foot details:last-child {
+      border-bottom: none;
+    }
+
+    .dossier-foot summary {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      padding: 0.65rem 1.4rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .dossier-foot summary:hover {
+      color: var(--ink);
+    }
+
+    .chunk-list {
+      padding: 0 1.4rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .chunk-item {
+      border: 1px solid var(--rule);
+      background: var(--sheet);
+      padding: 0.65rem 0.8rem;
+      border-radius: 2px;
+    }
+
+    .chunk-meta {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .chunk-text {
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    .raw-pre {
+      margin: 0 1.4rem 1rem;
+      padding: 0.8rem;
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+      max-height: 300px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
 </head>
-<body class="min-h-screen bg-slate-50 text-slate-900">
-  <div class="max-w-[1400px] mx-auto px-6 py-8">
-    <!-- Header -->
-    <header class="mb-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-      <div>
-        <h1 class="text-2xl font-semibold tracking-tight">
-          ISO 27001 LLM Reviewer
-        </h1>
-        <p class="text-sm text-slate-600 mt-1">
-          Document-isolated RAG pipeline with deterministic ISO/IEC 27001:2022 control routing and verifiable schema grounding.
-        </p>
+<body>
+  <div class="shell">
+    <!-- Compact Masthead -->
+    <header class="masthead">
+      <div class="brand">
+        <h1>ISO 27001 Reviewer</h1>
+        <span class="std">2022 Annex A</span>
       </div>
-      <div class="flex flex-col items-start sm:items-end gap-1 text-xs text-slate-500">
-        <div>
-          API base:
-          <code class="bg-slate-100 px-2 py-1 rounded border border-slate-200 text-slate-700">
-            http://127.0.0.1:8000
-          </code>
+      <div class="masthead-right">
+        <div id="apiHealthBadge" class="health">
+          <span class="dot"></span>
+          <span>connecting…</span>
         </div>
-        <div id="apiHealthBadge" class="inline-flex items-center gap-1.5 text-[11px] text-slate-500">
-          <span class="h-2 w-2 rounded-full bg-slate-300"></span>
-          Checking API status...
-        </div>
+        <button id="apiToggleBtn" type="button" class="text-btn" aria-expanded="false">API</button>
       </div>
     </header>
 
-    <main class="grid gap-6 lg:grid-cols-[2fr_3fr]">
-      <!-- Left: Upload + Indexed Policies -->
-      <section class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm flex flex-col gap-4">
-        <div>
-          <h2 class="text-lg font-semibold mb-1.5 flex items-center gap-2">
-            <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-sky-100 text-sky-700 text-xs font-semibold">1</span>
-            Upload &amp; manage policies
-          </h2>
-          <p class="text-xs text-slate-600">
-            Upload a policy PDF to index page-tagged chunks into an isolated ChromaDB scope.
-          </p>
+    <!-- Collapsible API endpoint setting -->
+    <div id="apiBar" class="api-bar">
+      <label for="apiBaseInput">Endpoint</label>
+      <input id="apiBaseInput" type="url" value="http://127.0.0.1:8000" />
+      <button id="apiSaveBtn" type="button" class="btn btn-secondary btn-sm">Apply</button>
+    </div>
+
+    <!-- Active Policy Strip -->
+    <div class="policy-strip">
+      <div class="policy-active">
+        <span class="eyebrow">Policy</span>
+        <span id="activePolicyName" class="policy-name">Loading…</span>
+        <span id="activePolicyMeta" class="policy-meta"></span>
+      </div>
+      <div class="policy-actions">
+        <button id="drawerToggleBtn" type="button" class="btn btn-secondary btn-sm" aria-expanded="false">
+          Switch / Upload PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Policy Switcher & Uploader -->
+    <div id="policyDrawer" class="policy-drawer">
+      <div>
+        <div class="drawer-title">Indexed policies</div>
+        <div id="policiesList" class="policy-list"></div>
+      </div>
+      <div class="upload-box">
+        <div class="drawer-title">Upload PDF</div>
+        <input type="file" id="pdfFile" accept="application/pdf" class="file-input" />
+        <div style="display:flex;align-items:center;gap:0.6rem;">
+          <button id="ingestBtn" type="button" class="btn btn-primary btn-sm">Index policy</button>
+          <span id="uploadStatus" class="inline-status"></span>
         </div>
+      </div>
+    </div>
 
-        <div class="space-y-3">
-          <label for="pdfFile" class="block text-xs font-medium text-slate-700">
-            Policy PDF <span class="text-[11px] text-slate-500">(PDF only)</span>
-          </label>
-          <input
-            type="file"
-            id="pdfFile"
-            accept="application/pdf"
-            class="block w-full text-sm text-slate-800
-                   file:mr-3 file:py-2 file:px-3
-                   file:rounded-md file:border-0
-                   file:text-xs file:font-medium
-                   file:bg-sky-600 file:text-white
-                   hover:file:bg-sky-500
-                   bg-white border border-slate-300 rounded-md px-3 py-2"
-          />
-
-          <button
-            id="ingestBtn"
-            type="button"
-            onclick="ingest()"
-            class="inline-flex items-center justify-center px-4 py-2 rounded-md text-xs font-medium
-                   bg-sky-600 text-white hover:bg-sky-500
-                   disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
-          >
-            Upload &amp; index policy
-          </button>
+    <!-- Main Single-Column Review Workbench -->
+    <main class="workbench">
+      <div class="workbench-top">
+        <select id="controlSelect" class="control-select" aria-label="Control override">
+          <option value="">Auto-detect control</option>
+        </select>
+        <div class="presets">
+          <button type="button" class="preset-chip" data-prompt="What does this policy require for A.8.24 cryptography and key management?">A.8.24 Crypto</button>
+          <button type="button" class="preset-chip" data-prompt="How does this policy cover A.6.3 security awareness training?">A.6.3 Training</button>
+          <button type="button" class="preset-chip" data-prompt="What incident response procedures are defined in this policy?">Incident Response</button>
         </div>
+      </div>
 
-        <!-- Indexed policies list -->
-        <div class="pt-2 border-t border-slate-200">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-medium text-slate-700">Indexed policies</span>
-            <div class="flex items-center gap-2">
-              <span class="text-[11px] text-slate-500" id="policyCountLabel">0 policies indexed</span>
-              <button
-                type="button"
-                onclick="loadDocuments()"
-                class="text-[11px] text-sky-600 hover:text-sky-700 font-medium"
-              >
-                Refresh
-              </button>
-            </div>
-          </div>
-          <div id="policiesList" class="space-y-2">
-            <p class="text-[11px] text-slate-500">
-              No policies indexed yet. Upload a PDF to see it listed here.
-            </p>
-          </div>
+      <textarea
+        id="question"
+        class="question-input"
+        placeholder="Ask about a control or requirement (e.g., What does this policy say about A.8.5 secure authentication and MFA?)"
+      ></textarea>
+
+      <div class="action-row">
+        <div class="action-buttons">
+          <button id="queryBtn" type="button" class="btn btn-primary">Review control</button>
+          <button id="auditBtn" type="button" class="btn btn-secondary">Audit 8 controls</button>
+          <button id="stopBtn" type="button" class="text-btn hidden">Stop</button>
         </div>
+        <span id="statusText" class="inline-status"></span>
+      </div>
 
-        <!-- Optional raw ingest response -->
-        <details class="mt-auto">
-          <summary class="text-[11px] text-slate-500 cursor-pointer select-none">
-            Show last upload response (raw JSON)
-          </summary>
-          <div class="mt-2">
-            <div class="flex items-center justify-between mb-1">
-              <span class="text-xs font-medium text-slate-700">Last ingest response</span>
-              <button
-                type="button"
-                onclick="clearBox('ingestResult')"
-                class="text-[10px] text-slate-500 hover:text-slate-800"
-              >
-                Clear
-              </button>
-            </div>
-            <pre id="ingestResult" class="text-xs bg-slate-50 border border-slate-200 rounded-md p-3 h-32 overflow-auto text-slate-800 whitespace-pre-wrap break-words"></pre>
-          </div>
-        </details>
-      </section>
-
-      <!-- Right: Query + Audit + Auditable Schema Output -->
-      <section class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm flex flex-col gap-4">
-        <div>
-          <h2 class="text-lg font-semibold mb-1.5 flex items-center gap-2">
-            <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 text-xs font-semibold">2</span>
-            Run compliance review
-          </h2>
-          <p class="text-xs text-slate-600">
-            Query a single ISO/IEC 27001:2022 control or run a multi-control policy audit with citation verification.
-          </p>
+      <div id="progressWrap" class="progress-wrap" aria-live="polite">
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
         </div>
-
-        <div class="space-y-3">
-          <div class="grid gap-3 sm:grid-cols-2">
-            <div>
-              <label for="policySelect" class="block text-xs font-medium text-slate-700 mb-1">
-                Select policy
-              </label>
-              <select
-                id="policySelect"
-                class="w-full text-sm bg-white border border-slate-300 rounded-md px-3 py-2 text-slate-800 focus:outline-none focus:ring-1 focus:ring-emerald-400 focus:border-emerald-400"
-              >
-                <option value="" disabled selected>No policies available yet</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="controlSelect" class="block text-xs font-medium text-slate-700 mb-1">
-                ISO 27001:2022 control <span class="text-[11px] text-slate-400">(optional override)</span>
-              </label>
-              <select
-                id="controlSelect"
-                class="w-full text-sm bg-white border border-slate-300 rounded-md px-3 py-2 text-slate-800 focus:outline-none focus:ring-1 focus:ring-emerald-400 focus:border-emerald-400"
-              >
-                <option value="">Auto-detect from question</option>
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <div class="flex items-center justify-between mb-1">
-              <label for="question" class="block text-xs font-medium text-slate-700">
-                Compliance question
-              </label>
-              <div class="flex flex-wrap gap-1.5">
-                <button type="button" onclick="applyQuickPrompt('What does this policy require for A.8.24 cryptography and key management?')" class="text-[10px] px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700">A.8.24 Crypto</button>
-                <button type="button" onclick="applyQuickPrompt('How does this policy cover A.6.3 security awareness training?')" class="text-[10px] px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700">A.6.3 Training</button>
-                <button type="button" onclick="applyQuickPrompt('What incident response procedures are defined in this policy?')" class="text-[10px] px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700">Incident Response</button>
-              </div>
-            </div>
-            <textarea
-              id="question"
-              placeholder="What does this policy say about A.8.5 secure authentication and MFA?"
-              class="w-full text-sm bg-white border border-slate-300 rounded-md px-3 py-2 text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-emerald-400 focus:border-emerald-400 h-20 resize-none"
-            ></textarea>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <button
-              id="queryBtn"
-              type="button"
-              onclick="query()"
-              class="inline-flex items-center justify-center px-4 py-2 rounded-md text-xs font-medium
-                     bg-emerald-600 text-white hover:bg-emerald-500
-                     disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
-            >
-              Run control analysis
-            </button>
-            <button
-              id="auditBtn"
-              type="button"
-              onclick="runAudit()"
-              class="inline-flex items-center justify-center px-4 py-2 rounded-md text-xs font-medium
-                     bg-slate-800 text-white hover:bg-slate-700
-                     disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
-            >
-              Run multi-control audit (8 core controls)
-            </button>
-          </div>
+        <div class="progress-meta">
+          <span id="progressLabel"></span>
+          <span id="progressTime" class="progress-time">0.0s</span>
         </div>
-
-        <!-- Structured Analysis View -->
-        <div class="mt-2 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-slate-700 uppercase tracking-wide">Auditable Assessment Output</span>
-            <button
-              type="button"
-              onclick="toggleRaw()"
-              class="text-[11px] text-slate-500 hover:text-slate-800"
-            >
-              Toggle raw JSON
-            </button>
-          </div>
-
-          <div id="answerStructured" class="bg-slate-50 border border-slate-200 rounded-md p-3.5 text-xs space-y-3">
-            <p class="text-slate-500 text-[11px]">
-              No analysis yet. Select or upload a policy and run a compliance question or audit.
-            </p>
-          </div>
-
-          <!-- Retrieved chunks -->
-          <div class="bg-slate-50 border border-slate-200 rounded-md p-3 text-xs space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="font-medium text-slate-700">Retrieved policy chunks</span>
-            </div>
-            <div id="contextSnippets" class="space-y-1.5">
-              <p class="text-slate-500 text-[11px]">Page-cited chunks retrieved from ChromaDB will appear here.</p>
-            </div>
-          </div>
-
-          <!-- Raw JSON -->
-          <div id="rawContainer" class="bg-slate-50 border border-slate-200 rounded-md p-3 text-xs hidden">
-            <div class="flex items-center justify-between mb-1">
-              <span class="font-medium text-slate-700">Raw JSON response</span>
-              <button
-                type="button"
-                onclick="clearBox('queryResultRaw')"
-                class="text-[10px] text-slate-500 hover:text-slate-800"
-              >
-                Clear
-              </button>
-            </div>
-            <pre id="queryResultRaw" class="text-xs text-slate-800 max-h-64 overflow-auto whitespace-pre-wrap break-words bg-white border border-slate-200 rounded-md p-2"></pre>
-          </div>
-        </div>
-      </section>
+      </div>
     </main>
 
-    <footer class="mt-6 text-[11px] text-slate-500 flex items-center justify-between">
-      <span id="statusText">Ready.</span>
-      <span>ISO/IEC 27001:2022 Reviewer · FastAPI · ChromaDB · OpenRouter</span>
-    </footer>
+    <!-- Assessment Dossier (hidden until a review or audit runs) -->
+    <section id="dossier" class="dossier" aria-live="polite">
+      <div id="dossierContent"></div>
+      <div class="dossier-foot">
+        <details id="chunksDetails" class="hidden">
+          <summary id="chunksSummary">Source chunks</summary>
+          <div id="contextSnippets" class="chunk-list"></div>
+        </details>
+        <details>
+          <summary>Raw JSON</summary>
+          <pre id="queryResultRaw" class="raw-pre"></pre>
+        </details>
+      </div>
+    </section>
   </div>
 
   <script>
-    const BASE_URL = "http://127.0.0.1:8000";
+    const DEFAULT_BASE_URL = "http://127.0.0.1:8000";
+    const DEFAULT_AUDIT_CONTROL_IDS = [
+      "A.5.1",
+      "A.5.15",
+      "A.5.24",
+      "A.6.3",
+      "A.7.1",
+      "A.8.5",
+      "A.8.13",
+      "A.8.24",
+    ];
+    let baseUrl = localStorage.getItem("iso_api_base") || DEFAULT_BASE_URL;
     let uploadedPolicies = [];
+    let controlsById = {};
+    let activeFileId = null;
+    let progressTimer = null;
+    let progressStartMs = 0;
+    let currentAbort = null;
+
+    function startProgress({ label, indeterminate = false, percent = 0 }) {
+      const wrap = document.getElementById("progressWrap");
+      const fill = document.getElementById("progressFill");
+      const labelEl = document.getElementById("progressLabel");
+      const timeEl = document.getElementById("progressTime");
+
+      progressStartMs = performance.now();
+      wrap.classList.add("active");
+      wrap.classList.toggle("indeterminate", indeterminate);
+      fill.style.width = indeterminate ? "" : `${Math.max(0, Math.min(100, percent))}%`;
+      labelEl.textContent = label;
+      timeEl.textContent = "0.0s";
+
+      clearInterval(progressTimer);
+      progressTimer = setInterval(() => {
+        const elapsed = (performance.now() - progressStartMs) / 1000;
+        timeEl.textContent = `${elapsed.toFixed(1)}s`;
+      }, 100);
+    }
+
+    function updateProgress({ label, percent }) {
+      const fill = document.getElementById("progressFill");
+      const labelEl = document.getElementById("progressLabel");
+      if (label !== undefined) labelEl.textContent = label;
+      if (percent !== undefined) {
+        fill.style.width = `${Math.max(0, Math.min(100, percent))}%`;
+      }
+    }
+
+    function stopProgress() {
+      clearInterval(progressTimer);
+      progressTimer = null;
+      const wrap = document.getElementById("progressWrap");
+      wrap.classList.remove("active", "indeterminate");
+      document.getElementById("progressFill").style.width = "0%";
+    }
 
     function escapeHtml(value) {
       if (value === null || value === undefined) return "";
@@ -265,363 +1069,175 @@
         .replace(/'/g, "&#39;");
     }
 
-    function setStatus(msg) {
-      document.getElementById("statusText").textContent = msg;
+    function setStatus(msg, isError = false) {
+      const el = document.getElementById("statusText");
+      el.textContent = msg;
+      el.classList.toggle("error", isError);
     }
 
-    function clearBox(id) {
-      const el = document.getElementById(id);
-      if (el) el.textContent = "";
+    function setUploadStatus(msg, isError = false) {
+      const el = document.getElementById("uploadStatus");
+      el.textContent = msg;
+      el.classList.toggle("error", isError);
     }
 
-    function toggleRaw() {
-      const raw = document.getElementById("rawContainer");
-      if (raw) raw.classList.toggle("hidden");
+    function statusLabel(status) {
+      return (status || "unknown").replace(/_/g, " ");
     }
 
-    function applyQuickPrompt(text) {
-      document.getElementById("question").value = text;
-      document.getElementById("controlSelect").value = "";
+    function statusStamp(status) {
+      const safe = escapeHtml(status || "insufficient_evidence");
+      return `<span class="stamp stamp-${safe}">${escapeHtml(statusLabel(status))}</span>`;
     }
 
-    function statusBadgeHtml(status) {
-      const styles = {
-        compliant: "bg-emerald-100 text-emerald-800 border-emerald-200",
-        partially_compliant: "bg-amber-100 text-amber-800 border-amber-200",
-        non_compliant: "bg-rose-100 text-rose-800 border-rose-200",
-        insufficient_evidence: "bg-slate-200 text-slate-700 border-slate-300",
-      };
-      const cls = styles[status] || styles.insufficient_evidence;
-      const label = (status || "unknown").replace(/_/g, " ");
-      return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium border ${cls}">${escapeHtml(label)}</span>`;
-    }
-
-    function groundingBadgeHtml(gc) {
+    function groundingStamp(gc) {
       if (!gc) return "";
       if (gc.grounded) {
-        return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium border bg-emerald-50 text-emerald-700 border-emerald-200">Grounded (${gc.verified_quotes}/${gc.total_quotes} quotes)</span>`;
+        return `<span class="stamp stamp-grounded">Grounded ${gc.verified_quotes}/${gc.total_quotes}</span>`;
       }
-      return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium border bg-rose-50 text-rose-700 border-rose-200">Ungrounded claims (${gc.verified_quotes}/${gc.total_quotes} verified)</span>`;
+      return `<span class="stamp stamp-ungrounded">Ungrounded ${gc.verified_quotes}/${gc.total_quotes}</span>`;
     }
 
     async function loadHealth() {
       const badge = document.getElementById("apiHealthBadge");
       try {
-        const res = await fetch(`${BASE_URL}/health`);
+        const res = await fetch(`${baseUrl}/health`);
         if (!res.ok) throw new Error("Unhealthy");
         const data = await res.json();
-        const dot = data.llm_configured ? "bg-emerald-500" : "bg-amber-500";
-        const llmText = data.llm_configured
-          ? `LLM ready (${escapeHtml(data.model)})`
-          : "API online (OPENROUTER_API_KEY missing)";
-        badge.innerHTML = `<span class="h-2 w-2 rounded-full ${dot}"></span><span>${llmText}</span>`;
+        const dotCls = data.llm_configured ? "ok" : "warn";
+        const label = data.llm_configured ? data.model : "API key missing";
+        badge.innerHTML = `<span class="dot ${dotCls}"></span><span>${escapeHtml(label)}</span>`;
       } catch (_) {
-        badge.innerHTML = `<span class="h-2 w-2 rounded-full bg-rose-500"></span><span>API unreachable at ${escapeHtml(BASE_URL)}</span>`;
+        badge.innerHTML = `<span class="dot err"></span><span>API offline</span>`;
       }
     }
 
     async function loadControls() {
       const select = document.getElementById("controlSelect");
       try {
-        const res = await fetch(`${BASE_URL}/controls`);
+        const res = await fetch(`${baseUrl}/controls`);
         if (!res.ok) return;
         const data = await res.json();
-        const controls = data.controls || [];
-        select.innerHTML = '<option value="">Auto-detect from question</option>';
-        controls.forEach((c) => {
+        select.innerHTML = '<option value="">Auto-detect control</option>';
+        controlsById = {};
+        (data.controls || []).forEach((c) => {
+          controlsById[c.id] = c;
           const opt = document.createElement("option");
           opt.value = c.id;
           opt.textContent = `${c.id} — ${c.title}`;
           select.appendChild(opt);
         });
       } catch (_) {
-        // Ignore when offline
+        // Offline
       }
     }
 
-    async function loadDocuments(selectedId = null) {
+    async function loadDocuments(preferredId = null) {
       try {
-        const res = await fetch(`${BASE_URL}/documents`);
+        const res = await fetch(`${baseUrl}/documents`);
         if (!res.ok) return;
         const data = await res.json();
         uploadedPolicies = data.documents || [];
-        renderUploadedPolicies();
-        updatePolicySelect(selectedId);
+
+        if (preferredId && uploadedPolicies.some((p) => p.file_id === preferredId)) {
+          activeFileId = preferredId;
+        } else if (!activeFileId || !uploadedPolicies.some((p) => p.file_id === activeFileId)) {
+          activeFileId = uploadedPolicies.length ? uploadedPolicies[0].file_id : null;
+        }
+
+        renderPolicyStrip();
+        renderPolicyList();
       } catch (_) {
-        // Ignore when API isn't running yet
+        document.getElementById("activePolicyName").textContent = "API unreachable";
+        document.getElementById("activePolicyMeta").textContent = "";
       }
     }
 
-    function renderUploadedPolicies() {
-      const list = document.getElementById("policiesList");
-      const countLabel = document.getElementById("policyCountLabel");
+    function renderPolicyStrip() {
+      const nameEl = document.getElementById("activePolicyName");
+      const metaEl = document.getElementById("activePolicyMeta");
+      const active = uploadedPolicies.find((p) => p.file_id === activeFileId);
 
-      if (!uploadedPolicies.length) {
-        list.innerHTML = '<p class="text-[11px] text-slate-500">No policies indexed yet. Upload a PDF to see it listed here.</p>';
-        countLabel.textContent = "0 policies indexed";
+      if (!active) {
+        nameEl.textContent = "No policy indexed";
+        metaEl.textContent = "";
         return;
       }
 
-      countLabel.textContent = `${uploadedPolicies.length} polic${uploadedPolicies.length === 1 ? "y" : "ies"} indexed`;
+      nameEl.textContent = active.filename;
+      const pages = active.page_count ? `${active.page_count} pp · ` : "";
+      metaEl.textContent = `${pages}${active.n_chunks} chunks`;
+    }
+
+    function renderPolicyList() {
+      const list = document.getElementById("policiesList");
+      if (!uploadedPolicies.length) {
+        list.innerHTML = '<p class="empty-note">None yet.</p>';
+        return;
+      }
+
       list.innerHTML = uploadedPolicies
         .map((p) => {
-          const pageInfo = p.page_count ? ` · ${p.page_count} page${p.page_count === 1 ? "" : "s"}` : "";
+          const selected = p.file_id === activeFileId ? " selected" : "";
+          const pages = p.page_count ? `${p.page_count} pp · ` : "";
           return `
-            <div class="flex items-start gap-3 border border-slate-200 rounded-md px-3 py-2 bg-white">
-              <div class="mt-0.5 h-8 w-8 flex items-center justify-center rounded-md bg-sky-50 border border-sky-100 text-sky-700 text-xs font-semibold shrink-0">
-                PDF
+            <div class="policy-row${selected}" data-file-id="${escapeHtml(p.file_id)}">
+              <div class="policy-row-info">
+                <span class="policy-row-name">${escapeHtml(p.filename)}</span>
+                <span class="policy-row-meta">${escapeHtml(pages)}${escapeHtml(p.n_chunks)} chunks</span>
               </div>
-              <div class="flex-1 min-w-0">
-                <div class="flex items-start justify-between gap-2">
-                  <div class="min-w-0">
-                    <p class="text-xs font-semibold text-slate-800 truncate">${escapeHtml(p.filename)}</p>
-                    <p class="text-[11px] text-slate-500">file_id: <span class="font-mono">${escapeHtml(p.file_id)}</span></p>
-                    <p class="text-[11px] text-slate-500">Chunks: <span class="font-medium text-slate-800">${escapeHtml(p.n_chunks)}</span>${escapeHtml(pageInfo)}</p>
-                  </div>
-                  <div class="flex flex-col items-end gap-1 shrink-0">
-                    <button
-                      type="button"
-                      onclick="selectPolicy('${escapeHtml(p.file_id)}')"
-                      class="px-2 py-1 rounded border border-slate-300 text-[11px] text-slate-700 hover:bg-slate-100"
-                    >
-                      Select
-                    </button>
-                    <button
-                      type="button"
-                      onclick="deletePolicy('${escapeHtml(p.file_id)}')"
-                      class="px-2 py-0.5 rounded text-[10px] text-rose-600 hover:bg-rose-50"
-                    >
-                      Delete
-                    </button>
-                  </div>
-                </div>
-              </div>
+              <button type="button" class="del-btn" data-delete-id="${escapeHtml(p.file_id)}">Delete</button>
             </div>
           `;
         })
         .join("");
-    }
 
-    function updatePolicySelect(preferredId = null) {
-      const select = document.getElementById("policySelect");
-      const currentValue = preferredId || select.value;
-      select.innerHTML = "";
+      list.querySelectorAll(".policy-row").forEach((row) => {
+        row.addEventListener("click", (e) => {
+          if (e.target.closest(".del-btn")) return;
+          activeFileId = row.dataset.fileId;
+          renderPolicyStrip();
+          renderPolicyList();
+          toggleDrawer(false);
+        });
+      });
 
-      if (!uploadedPolicies.length) {
-        const opt = document.createElement("option");
-        opt.value = "";
-        opt.disabled = true;
-        opt.selected = true;
-        opt.textContent = "No policies available yet";
-        select.appendChild(opt);
-        return;
-      }
-
-      const placeholder = document.createElement("option");
-      placeholder.value = "";
-      placeholder.disabled = true;
-      placeholder.selected = !currentValue;
-      placeholder.textContent = "Choose a policy...";
-      select.appendChild(placeholder);
-
-      uploadedPolicies.forEach((p) => {
-        const opt = document.createElement("option");
-        opt.value = p.file_id;
-        opt.textContent = `${p.filename} (${p.n_chunks} chunks)`;
-        if (p.file_id === currentValue) {
-          placeholder.selected = false;
-          opt.selected = true;
-        }
-        select.appendChild(opt);
+      list.querySelectorAll(".del-btn").forEach((btn) => {
+        btn.addEventListener("click", () => deletePolicy(btn.dataset.deleteId));
       });
     }
 
-    function selectPolicy(fileId) {
-      document.getElementById("policySelect").value = fileId;
-      setStatus(`Selected policy '${fileId}'.`);
+    function toggleDrawer(force) {
+      const drawer = document.getElementById("policyDrawer");
+      const btn = document.getElementById("drawerToggleBtn");
+      const isOpen = typeof force === "boolean" ? force : !drawer.classList.contains("open");
+      drawer.classList.toggle("open", isOpen);
+      btn.setAttribute("aria-expanded", String(isOpen));
     }
 
     async function deletePolicy(fileId) {
-      setStatus(`Deleting '${fileId}'...`);
+      setUploadStatus("Deleting…");
       try {
-        const res = await fetch(`${BASE_URL}/documents/${encodeURIComponent(fileId)}`, {
+        const res = await fetch(`${baseUrl}/documents/${encodeURIComponent(fileId)}`, {
           method: "DELETE",
         });
         if (!res.ok) {
           const err = await res.json();
-          setStatus(`Delete failed: ${err.detail || res.status}`);
+          setUploadStatus(err.detail || `Error ${res.status}`, true);
           return;
         }
         await loadDocuments();
-        setStatus(`Deleted policy '${fileId}'.`);
+        setUploadStatus("");
       } catch (err) {
-        setStatus(`Error deleting policy: ${err}`);
+        setUploadStatus(String(err), true);
       }
-    }
-
-    function renderQueryResponse(data) {
-      const container = document.getElementById("answerStructured");
-      const snippetsContainer = document.getElementById("contextSnippets");
-
-      if (!data) {
-        container.innerHTML = '<p class="text-slate-500 text-[11px]">No analysis available.</p>';
-        snippetsContainer.innerHTML = '<p class="text-[11px] text-slate-500">No context chunks retrieved.</p>';
-        return;
-      }
-
-      const controlLabel = data.control_id
-        ? `${data.control_id}${data.control_title ? " — " + data.control_title : ""}`
-        : "Unscoped policy query";
-      const routingLabel = data.retrieval ? data.retrieval.routing_method : "unknown";
-
-      let html = `
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200">
-          <div>
-            <div class="text-xs font-semibold text-slate-800">${escapeHtml(controlLabel)}</div>
-            <div class="text-[10px] text-slate-500">
-              Routing: <span class="font-mono">${escapeHtml(routingLabel)}</span>
-              · Scope: <span class="font-mono">${escapeHtml(data.file_id)}</span>
-            </div>
-          </div>
-          <div class="flex flex-wrap items-center gap-1.5">
-            ${statusBadgeHtml(data.compliance_status)}
-            ${groundingBadgeHtml(data.grounding_check)}
-          </div>
-        </div>
-
-        <div class="space-y-1">
-          <div class="text-xs font-semibold text-slate-800">Summary</div>
-          <p class="text-[11px] text-slate-800 leading-relaxed">${escapeHtml(data.summary)}</p>
-        </div>
-      `;
-
-      // Evidence items
-      html += `<div class="space-y-1.5 pt-2 border-t border-slate-200">
-        <div class="text-xs font-semibold text-slate-800">Verified Evidence Quotes</div>`;
-      const evidence = data.evidence || [];
-      if (!evidence.length) {
-        html += `<p class="text-[11px] text-slate-500">No verbatim quotes returned.</p>`;
-      } else {
-        html += `<div class="space-y-1.5">`;
-        evidence.forEach((ev) => {
-          const borderCls = ev.verified ? "border-emerald-200 bg-white" : "border-rose-200 bg-rose-50";
-          const citation = ev.verified
-            ? `Page ${ev.page ?? "?"} · ${ev.chunk_id || ""} (${ev.match_type})`
-            : "Ungrounded — not found in retrieved chunks";
-          html += `
-            <div class="border ${borderCls} rounded-md p-2">
-              <p class="text-[11px] text-slate-800 italic">"${escapeHtml(ev.quote)}"</p>
-              <p class="text-[10px] ${ev.verified ? "text-emerald-700" : "text-rose-700"} mt-1 font-medium">${escapeHtml(citation)}</p>
-            </div>
-          `;
-        });
-        html += `</div>`;
-      }
-      html += `</div>`;
-
-      // Missing items
-      const missing = data.missing_items || [];
-      html += `<div class="space-y-1 pt-2 border-t border-slate-200">
-        <div class="text-xs font-semibold text-slate-800">Missing Items / Gaps</div>`;
-      if (!missing.length) {
-        html += `<p class="text-[11px] text-slate-500">No missing requirements flagged.</p>`;
-      } else {
-        html += `<ul class="list-disc ml-4 space-y-0.5">`;
-        missing.forEach((m) => {
-          html += `<li class="text-[11px] text-slate-800">${escapeHtml(m)}</li>`;
-        });
-        html += `</ul>`;
-      }
-      html += `</div>`;
-
-      // Grounding warnings
-      const warnings = (data.grounding_check && data.grounding_check.warnings) || [];
-      if (warnings.length) {
-        html += `<div class="pt-2 border-t border-slate-200 text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded p-2">
-          <span class="font-semibold">Grounding notes:</span> ${escapeHtml(warnings.join(" "))}
-        </div>`;
-      }
-
-      container.innerHTML = html;
-
-      // Retrieved chunks
-      const chunks = data.chunks_used || [];
-      if (!chunks.length) {
-        snippetsContainer.innerHTML = '<p class="text-[11px] text-slate-500">No context chunks retrieved.</p>';
-      } else {
-        snippetsContainer.innerHTML = chunks
-          .map((chunk) => {
-            const pageLabel = chunk.page != null ? `Page ${chunk.page}` : "Page ?";
-            const scoreLabel = chunk.score != null ? ` · score ${chunk.score}` : "";
-            return `
-              <div class="border border-slate-200 rounded-md px-2.5 py-2 bg-white">
-                <div class="text-[10px] text-slate-500 mb-0.5 font-mono">
-                  ${escapeHtml(pageLabel)} · ${escapeHtml(chunk.chunk_id)}${escapeHtml(scoreLabel)}
-                </div>
-                <div class="text-[11px] text-slate-800">${escapeHtml(chunk.snippet)}</div>
-              </div>
-            `;
-          })
-          .join("");
-      }
-    }
-
-    function renderAuditResponse(data) {
-      const container = document.getElementById("answerStructured");
-      const snippetsContainer = document.getElementById("contextSnippets");
-      const s = data.summary;
-
-      let html = `
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200">
-          <div>
-            <div class="text-xs font-semibold text-slate-800">Multi-Control Audit Summary (${escapeHtml(data.file_id)})</div>
-            <div class="text-[10px] text-slate-500">
-              ${s.total_controls} controls evaluated · ${s.grounded_controls}/${s.total_controls} fully grounded (${Math.round((s.overall_grounding_rate || 0) * 100)}%)
-            </div>
-          </div>
-          <div class="flex flex-wrap gap-1.5 text-[10px]">
-            <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Compliant: ${s.compliant}</span>
-            <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800">Partial: ${s.partially_compliant}</span>
-            <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800">Non-compliant: ${s.non_compliant}</span>
-            <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700">Insufficient: ${s.insufficient_evidence}</span>
-          </div>
-        </div>
-        <div class="space-y-2">
-      `;
-
-      (data.results || []).forEach((r) => {
-        const evidencePages = (r.evidence || [])
-          .filter((e) => e.verified && e.page != null)
-          .map((e) => `p.${e.page}`);
-        const pageStr = evidencePages.length ? `Citations: ${[...new Set(evidencePages)].join(", ")}` : "No verified citations";
-
-        html += `
-          <div class="border border-slate-200 rounded-md p-2.5 bg-white space-y-1">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-semibold text-slate-800">${escapeHtml(r.control_id)} — ${escapeHtml(r.control_title || "")}</span>
-              <div class="flex items-center gap-1.5">
-                ${statusBadgeHtml(r.compliance_status)}
-                ${groundingBadgeHtml(r.grounding_check)}
-              </div>
-            </div>
-            <p class="text-[11px] text-slate-700">${escapeHtml(r.summary)}</p>
-            <p class="text-[10px] text-slate-500">${escapeHtml(pageStr)}</p>
-          </div>
-        `;
-      });
-
-      html += `</div>`;
-      container.innerHTML = html;
-      snippetsContainer.innerHTML = '<p class="text-[11px] text-slate-500">Audit mode aggregates retrieved chunks per control; inspect raw JSON for per-control chunk lists.</p>';
     }
 
     async function ingest() {
       const fileInput = document.getElementById("pdfFile");
       const btn = document.getElementById("ingestBtn");
-      const out = document.getElementById("ingestResult");
-
       if (!fileInput.files || !fileInput.files[0]) {
-        alert("Choose a PDF first.");
+        setUploadStatus("Choose a PDF first.", true);
         return;
       }
 
@@ -629,122 +1245,469 @@
       formData.append("file", fileInput.files[0]);
 
       btn.disabled = true;
-      setStatus("Uploading and indexing policy...");
-      out.textContent = "";
+      setUploadStatus("Indexing…");
 
       try {
-        const res = await fetch(`${BASE_URL}/ingest`, {
-          method: "POST",
-          body: formData,
-        });
+        const res = await fetch(`${baseUrl}/ingest`, { method: "POST", body: formData });
         const data = await res.json();
-        out.textContent = JSON.stringify(data, null, 2);
-
         if (!res.ok) {
-          setStatus(`Ingest failed: ${data.detail || res.status}`);
+          setUploadStatus(data.detail || `Error ${res.status}`, true);
           return;
         }
-
+        fileInput.value = "";
         await loadDocuments(data.file_id);
-        setStatus(`Policy '${data.file_id}' indexed (${data.n_chunks} chunks across ${data.page_count} pages).`);
-      } catch (err) {
-        out.textContent = String(err);
-        setStatus("Network / server error during ingest.");
+        setUploadStatus(`Indexed (${data.page_count} pp).`);
+        toggleDrawer(false);
+      } catch (_) {
+        setUploadStatus("Upload failed.", true);
       } finally {
         btn.disabled = false;
       }
     }
 
-    async function query() {
-      const fileId = document.getElementById("policySelect").value.trim();
-      const controlId = document.getElementById("controlSelect").value.trim() || null;
+    function showDossier() {
+      document.getElementById("dossier").classList.add("visible");
+    }
+
+    function renderQueryResponse(data) {
+      const content = document.getElementById("dossierContent");
+      const chunksDetails = document.getElementById("chunksDetails");
+      const chunksSummary = document.getElementById("chunksSummary");
+      const snippets = document.getElementById("contextSnippets");
+
+      const idText = data.control_id || "UNSCOPED";
+      const titleText = data.control_title || "Policy query";
+      const evidence = data.evidence || [];
+      const missing = data.missing_items || [];
+      const warnings = (data.grounding_check && data.grounding_check.warnings) || [];
+      const chunks = data.chunks_used || [];
+
+      const evidenceHtml = evidence.length
+        ? evidence
+            .map((ev) => {
+              const cls = ev.verified ? "" : " ungrounded";
+              const meta = ev.verified
+                ? `p. ${ev.page ?? "?"} · ${ev.chunk_id || ""} (${ev.match_type})`
+                : "Ungrounded — not found in retrieved chunks";
+              return `
+                <div class="quote-card${cls}">
+                  <p class="quote-text">"${escapeHtml(ev.quote)}"</p>
+                  <p class="quote-meta">${escapeHtml(meta)}</p>
+                </div>
+              `;
+            })
+            .join("")
+        : '<p class="empty-note">No verbatim quotes cited.</p>';
+
+      const missingHtml = missing.length
+        ? `<ul class="gap-list">${missing.map((m) => `<li>${escapeHtml(m)}</li>`).join("")}</ul>`
+        : '<p class="empty-note">No gaps flagged.</p>';
+
+      const warningHtml = warnings.length
+        ? `<div class="warning-note">${escapeHtml(warnings.join(" "))}</div>`
+        : "";
+
+      content.innerHTML = `
+        <div class="dossier-head">
+          <div class="control-heading">
+            <span class="control-id">${escapeHtml(idText)}</span>
+            <h2 class="control-title">${escapeHtml(titleText)}</h2>
+          </div>
+          <div class="stamps">
+            ${statusStamp(data.compliance_status)}
+            ${groundingStamp(data.grounding_check)}
+          </div>
+        </div>
+        <div class="dossier-body">
+          <div>
+            <div class="block-label">Summary</div>
+            <p class="summary-text">${escapeHtml(data.summary)}</p>
+          </div>
+          <div>
+            <div class="block-label">Evidence</div>
+            <div class="evidence-list">${evidenceHtml}</div>
+          </div>
+          <div>
+            <div class="block-label">Missing / Gaps</div>
+            ${missingHtml}
+          </div>
+          ${warningHtml}
+        </div>
+      `;
+
+      if (chunks.length) {
+        chunksDetails.classList.remove("hidden");
+        chunksSummary.textContent = `Source chunks (${chunks.length})`;
+        snippets.innerHTML = chunks
+          .map(
+            (ch) => `
+            <div class="chunk-item">
+              <div class="chunk-meta">p. ${escapeHtml(ch.page ?? "?")} · ${escapeHtml(ch.chunk_id)}${ch.score != null ? ` · ${escapeHtml(ch.score)}` : ""}</div>
+              <div class="chunk-text">${escapeHtml(ch.snippet)}</div>
+            </div>
+          `,
+          )
+          .join("");
+      } else {
+        chunksDetails.classList.add("hidden");
+      }
+
+      showDossier();
+    }
+
+    function renderAuditResponse(data) {
+      const content = document.getElementById("dossierContent");
+      const chunksDetails = document.getElementById("chunksDetails");
+      const s = data.summary;
+
+      const rowsHtml = (data.results || [])
+        .map((r) => {
+          const pages = [...new Set(
+            (r.evidence || [])
+              .filter((e) => e.verified && e.page != null)
+              .map((e) => `p. ${e.page}`),
+          )];
+          const pageStr = pages.length ? pages.join(", ") : "No verified citations";
+
+          return `
+            <div class="audit-row">
+              <div>
+                <span class="audit-row-id">${escapeHtml(r.control_id)}</span>
+                <span class="audit-row-title">${escapeHtml(r.control_title || "")}</span>
+              </div>
+              <div class="stamps">
+                ${statusStamp(r.compliance_status)}
+                ${groundingStamp(r.grounding_check)}
+              </div>
+              <p class="audit-row-summary">${escapeHtml(r.summary)}</p>
+              <span class="audit-row-pages">${escapeHtml(pageStr)}</span>
+            </div>
+          `;
+        })
+        .join("");
+
+      content.innerHTML = `
+        <div class="dossier-head">
+          <div class="control-heading">
+            <span class="control-id">MULTI-CONTROL AUDIT</span>
+            <h2 class="control-title">${s.total_controls} Core Controls · ${Math.round((s.overall_grounding_rate || 0) * 100)}% grounded</h2>
+          </div>
+          <div class="tally-bar">
+            <span class="tally-item"><span class="tally-dot ok"></span>Compliant ${s.compliant}</span>
+            <span class="tally-item"><span class="tally-dot partial"></span>Partial ${s.partially_compliant}</span>
+            <span class="tally-item"><span class="tally-dot fail"></span>Non-compliant ${s.non_compliant}</span>
+            <span class="tally-item"><span class="tally-dot neutral"></span>Insufficient ${s.insufficient_evidence}</span>
+          </div>
+        </div>
+        <div class="dossier-body">
+          <div class="audit-table">${rowsHtml}</div>
+        </div>
+      `;
+
+      chunksDetails.classList.add("hidden");
+      showDossier();
+    }
+
+    function setBusy(busy, showStop = false) {
+      document.getElementById("queryBtn").disabled = busy;
+      document.getElementById("auditBtn").disabled = busy;
+      document.getElementById("stopBtn").classList.toggle("hidden", !(busy && showStop));
+    }
+
+    async function runQuery() {
+      if (!activeFileId) {
+        setStatus("Upload a policy PDF first.", true);
+        toggleDrawer(true);
+        return;
+      }
       const question = document.getElementById("question").value.trim();
-      const btn = document.getElementById("queryBtn");
-      const rawOut = document.getElementById("queryResultRaw");
-
-      if (!fileId) {
-        alert("Please select an indexed policy first.");
-        return;
-      }
       if (!question) {
-        alert("Question is required.");
+        setStatus("Enter a compliance question.", true);
+        document.getElementById("question").focus();
         return;
       }
 
-      btn.disabled = true;
-      setStatus("Running control analysis...");
+      const controlId = document.getElementById("controlSelect").value.trim() || null;
+      const rawOut = document.getElementById("queryResultRaw");
+      const payload = { file_id: activeFileId, question };
+      if (controlId) payload.control_id = controlId;
+
+      currentAbort = new AbortController();
+      setBusy(true, false);
+      setStatus("");
       rawOut.textContent = "";
+      startProgress({
+        label: controlId ? `Reviewing ${controlId}…` : "Routing control & reviewing…",
+        indeterminate: true,
+      });
 
       try {
-        const payload = { file_id: fileId, question };
-        if (controlId) payload.control_id = controlId;
-
-        const res = await fetch(`${BASE_URL}/query`, {
+        const res = await fetch(`${baseUrl}/query`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
+          signal: currentAbort.signal,
         });
         const data = await res.json();
         rawOut.textContent = JSON.stringify(data, null, 2);
 
         if (!res.ok) {
-          setStatus(`Analysis failed: ${data.detail || res.status}`);
-          renderQueryResponse(null);
+          setStatus(data.detail || `Error ${res.status}`, true);
           return;
         }
-
         renderQueryResponse(data);
-        setStatus("Analysis completed.");
+        setStatus("");
       } catch (err) {
-        rawOut.textContent = String(err);
-        renderQueryResponse(null);
-        setStatus("Network / server error during query.");
+        if (err.name === "AbortError") {
+          setStatus("Canceled.");
+        } else {
+          setStatus("Request failed. Check API status.", true);
+        }
       } finally {
-        btn.disabled = false;
+        currentAbort = null;
+        stopProgress();
+        setBusy(false, false);
       }
     }
 
-    async function runAudit() {
-      const fileId = document.getElementById("policySelect").value.trim();
-      const btn = document.getElementById("auditBtn");
-      const rawOut = document.getElementById("queryResultRaw");
+    function computeAuditSummary(results, totalControls) {
+      const counts = {
+        compliant: 0,
+        partially_compliant: 0,
+        non_compliant: 0,
+        insufficient_evidence: 0,
+      };
+      let groundedCount = 0;
+      let completedCount = 0;
 
-      if (!fileId) {
-        alert("Please select an indexed policy first.");
+      results.forEach((r) => {
+        if (!r || r._error) return;
+        completedCount += 1;
+        if (counts[r.compliance_status] !== undefined) {
+          counts[r.compliance_status] += 1;
+        }
+        if (r.grounding_check && r.grounding_check.grounded) {
+          groundedCount += 1;
+        }
+      });
+
+      return {
+        total_controls: totalControls,
+        completed_controls: completedCount,
+        grounded_controls: groundedCount,
+        overall_grounding_rate: completedCount ? groundedCount / completedCount : 0,
+        ...counts,
+      };
+    }
+
+    function renderProgressiveAudit(results, totalControls, activeControlId = null) {
+      const content = document.getElementById("dossierContent");
+      const chunksDetails = document.getElementById("chunksDetails");
+      const s = computeAuditSummary(results, totalControls);
+
+      const rowsHtml = DEFAULT_AUDIT_CONTROL_IDS.map((cid, idx) => {
+        const r = results[idx];
+        const fallbackTitle = (controlsById[cid] && controlsById[cid].title) || "";
+
+        if (!r) {
+          const isActive = cid === activeControlId;
+          return `
+            <div class="audit-row pending">
+              <div>
+                <span class="audit-row-id">${escapeHtml(cid)}</span>
+                <span class="audit-row-title">${escapeHtml(fallbackTitle)}</span>
+              </div>
+              <div class="stamps">
+                <span class="stamp stamp-queued">${isActive ? "Reviewing…" : "Queued"}</span>
+              </div>
+            </div>
+          `;
+        }
+
+        if (r._error) {
+          return `
+            <div class="audit-row">
+              <div>
+                <span class="audit-row-id">${escapeHtml(cid)}</span>
+                <span class="audit-row-title">${escapeHtml(fallbackTitle)}</span>
+              </div>
+              <div class="stamps">
+                <span class="stamp stamp-ungrounded">Error</span>
+              </div>
+              <p class="audit-row-error">${escapeHtml(r._error)}</p>
+            </div>
+          `;
+        }
+
+        const pages = [...new Set(
+          (r.evidence || [])
+            .filter((e) => e.verified && e.page != null)
+            .map((e) => `p. ${e.page}`),
+        )];
+        const pageStr = pages.length ? pages.join(", ") : "No verified citations";
+
+        return `
+          <div class="audit-row status-${escapeHtml(r.compliance_status || "insufficient_evidence")}">
+            <div>
+              <span class="audit-row-id">${escapeHtml(r.control_id)}</span>
+              <span class="audit-row-title">${escapeHtml(r.control_title || fallbackTitle)}</span>
+            </div>
+            <div class="stamps">
+              ${statusStamp(r.compliance_status)}
+              ${groundingStamp(r.grounding_check)}
+            </div>
+            <p class="audit-row-summary">${escapeHtml(r.summary)}</p>
+            <span class="audit-row-pages">${escapeHtml(pageStr)}</span>
+          </div>
+        `;
+      }).join("");
+
+      const pct = s.completed_controls ? Math.round((s.overall_grounding_rate || 0) * 100) : 0;
+      const headerTitle = s.completed_controls === totalControls
+        ? `${totalControls} Core Controls · ${pct}% grounded`
+        : `${s.completed_controls} / ${totalControls} Core Controls evaluated`;
+
+      content.innerHTML = `
+        <div class="dossier-head">
+          <div class="control-heading">
+            <span class="control-id">MULTI-CONTROL AUDIT</span>
+            <h2 class="control-title">${escapeHtml(headerTitle)}</h2>
+          </div>
+          <div class="tally-bar">
+            <span class="tally-item"><span class="tally-dot ok"></span>Compliant ${s.compliant}</span>
+            <span class="tally-item"><span class="tally-dot partial"></span>Partial ${s.partially_compliant}</span>
+            <span class="tally-item"><span class="tally-dot fail"></span>Non-compliant ${s.non_compliant}</span>
+            <span class="tally-item"><span class="tally-dot neutral"></span>Insufficient ${s.insufficient_evidence}</span>
+          </div>
+        </div>
+        <div class="dossier-body">
+          <div class="audit-table">${rowsHtml}</div>
+        </div>
+      `;
+
+      chunksDetails.classList.add("hidden");
+      showDossier();
+    }
+
+    async function runAudit() {
+      if (!activeFileId) {
+        setStatus("Upload a policy PDF first.", true);
+        toggleDrawer(true);
         return;
       }
 
-      btn.disabled = true;
-      setStatus(`Running multi-control audit on '${fileId}'...`);
+      const rawOut = document.getElementById("queryResultRaw");
+      const total = DEFAULT_AUDIT_CONTROL_IDS.length;
+      const results = [];
+      let aborted = false;
+
+      currentAbort = new AbortController();
+      setBusy(true, true);
+      setStatus("");
       rawOut.textContent = "";
+      startProgress({
+        label: `Auditing ${DEFAULT_AUDIT_CONTROL_IDS[0]} (0/${total})`,
+        indeterminate: false,
+        percent: 0,
+      });
 
       try {
-        const res = await fetch(`${BASE_URL}/audit`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ file_id: fileId }),
-        });
-        const data = await res.json();
-        rawOut.textContent = JSON.stringify(data, null, 2);
+        for (let i = 0; i < total; i++) {
+          const cid = DEFAULT_AUDIT_CONTROL_IDS[i];
+          const title = (controlsById[cid] && controlsById[cid].title) || "";
+          const question = `Assess compliance with ISO/IEC 27001:2022 control ${cid}${title ? " (" + title + ")" : ""}.`;
 
-        if (!res.ok) {
-          setStatus(`Audit failed: ${data.detail || res.status}`);
-          renderQueryResponse(null);
-          return;
+          updateProgress({
+            label: `Auditing ${cid} (${i}/${total})`,
+            percent: (i / total) * 100,
+          });
+          renderProgressiveAudit(results, total, cid);
+
+          try {
+            const res = await fetch(`${baseUrl}/query`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ file_id: activeFileId, control_id: cid, question }),
+              signal: currentAbort.signal,
+            });
+            const data = await res.json();
+            if (!res.ok) {
+              results.push({ control_id: cid, _error: data.detail || `HTTP ${res.status}` });
+            } else {
+              results.push(data);
+            }
+          } catch (err) {
+            if (err.name === "AbortError") {
+              aborted = true;
+              break;
+            }
+            results.push({ control_id: cid, _error: "Request failed." });
+          }
+
+          updateProgress({
+            label: i + 1 === total ? `Complete (${total}/${total})` : `Audited ${cid} (${i + 1}/${total})`,
+            percent: ((i + 1) / total) * 100,
+          });
+          renderProgressiveAudit(results, total, null);
         }
 
-        renderAuditResponse(data);
-        setStatus("Multi-control audit completed.");
-      } catch (err) {
-        rawOut.textContent = String(err);
-        renderQueryResponse(null);
-        setStatus("Network / server error during audit.");
+        const summary = computeAuditSummary(results, total);
+        rawOut.textContent = JSON.stringify({ file_id: activeFileId, summary, results }, null, 2);
+        if (aborted) {
+          setStatus(`Stopped (${results.length}/${total} completed).`);
+        } else {
+          setStatus("");
+        }
       } finally {
-        btn.disabled = false;
+        currentAbort = null;
+        stopProgress();
+        setBusy(false, false);
       }
     }
 
     document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("apiBaseInput").value = baseUrl;
+
+      document.getElementById("apiToggleBtn").addEventListener("click", () => {
+        const bar = document.getElementById("apiBar");
+        const btn = document.getElementById("apiToggleBtn");
+        const open = bar.classList.toggle("open");
+        btn.setAttribute("aria-expanded", String(open));
+      });
+
+      document.getElementById("apiSaveBtn").addEventListener("click", () => {
+        const next = document.getElementById("apiBaseInput").value.trim().replace(/\/+$/, "");
+        if (!next) return;
+        baseUrl = next;
+        localStorage.setItem("iso_api_base", baseUrl);
+        document.getElementById("apiBar").classList.remove("open");
+        loadHealth();
+        loadControls();
+        loadDocuments();
+      });
+
+      document.getElementById("drawerToggleBtn").addEventListener("click", () => toggleDrawer());
+      document.getElementById("ingestBtn").addEventListener("click", ingest);
+      document.getElementById("queryBtn").addEventListener("click", runQuery);
+      document.getElementById("auditBtn").addEventListener("click", runAudit);
+      document.getElementById("stopBtn").addEventListener("click", () => {
+        if (currentAbort) currentAbort.abort();
+      });
+
+      document.querySelectorAll(".preset-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          document.getElementById("question").value = chip.dataset.prompt;
+          document.getElementById("controlSelect").value = "";
+          document.getElementById("question").focus();
+        });
+      });
+
+      document.getElementById("question").addEventListener("keydown", (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
+          runQuery();
+        }
+      });
+
       loadHealth();
       loadControls();
       loadDocuments();
