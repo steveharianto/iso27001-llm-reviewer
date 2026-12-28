@@ -101,7 +101,7 @@ cp .env.example .env
 
 ```env
 OPENROUTER_API_KEY=sk-or-v1-your-key-here
-OPENROUTER_MODEL=anthropic/claude-3.5-haiku
+OPENROUTER_MODEL=openrouter/free
 ```
 
 ### 3. Run the API & Demo UI
