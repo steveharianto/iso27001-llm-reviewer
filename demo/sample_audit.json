@@ -1,0 +1,548 @@
+{
+  "file_id": "example_policy",
+  "filename": "example_policy.pdf",
+  "page_count": 7,
+  "n_chunks": 15,
+  "summary": {
+    "total_controls": 8,
+    "completed_controls": 8,
+    "grounded_controls": 8,
+    "overall_grounding_rate": 1.0,
+    "compliant": 1,
+    "partially_compliant": 2,
+    "non_compliant": 0,
+    "insufficient_evidence": 5
+  },
+  "results": [
+    {
+      "file_id": "example_policy",
+      "control_id": "A.5.1",
+      "control_title": "Policies for information security",
+      "compliance_status": "compliant",
+      "summary": "The policy is approved by executive management, communicated to all employees and external parties, and reviewed at least annually or when significant changes occur, meeting the key requirements of A.5.1.",
+      "evidence": [
+        {
+          "quote": "The company's information security policy must be established, approved by executive management, published and communicated to all employees and relevant external parties.",
+          "chunk_id": "example_policy_p1_c1",
+          "page": 1,
+          "verified": true,
+          "match_type": "exact"
+        },
+        {
+          "quote": "The information security policy should be reviewed periodically (at least annually) or when significant changes occur",
+          "chunk_id": "example_policy_p1_c1",
+          "page": 1,
+          "verified": true,
+          "match_type": "exact"
+        }
+      ],
+      "missing_items": [],
+      "grounding_check": {
+        "grounded": true,
+        "total_quotes": 2,
+        "verified_quotes": 2,
+        "ungrounded_quotes": [],
+        "verification_rate": 1.0,
+        "warnings": []
+      },
+      "retrieval": {
+        "file_id": "example_policy",
+        "detected_control_id": "A.5.1",
+        "routing_method": "explicit",
+        "top_k": 5,
+        "chunks_retrieved": 5
+      },
+      "chunks_used": [
+        {
+          "chunk_id": "example_policy_p1_c1",
+          "page": 1,
+          "score": 0.603,
+          "snippet": "a breakdown/damage. 2. Scope This policy applies to all Great Giant Pineapple business units. 3. Information Security Policy 3.1. Management Instructions The company's information security policy must be established, approved by executiv..."
+        },
+        {
+          "chunk_id": "example_policy_p2_c3",
+          "page": 2,
+          "score": 0.5967,
+          "snippet": "to adhere to strict information security standards to protect our data and systems. Third parties must implement security measures that meet or exceed our own policies, including secure data handling, encryption, access controls, and com..."
+        },
+        {
+          "chunk_id": "example_policy_p2_c2",
+          "page": 2,
+          "score": 0.5077,
+          "snippet": "Page 2 Office: Sequis Tower Level 39 \u2013 40 Jl. Jendral Sudirman Kav. 71 Jakarta 12190 Plantation & Factory: Terbanggi Besar Km. 77 Lampung Tengah 34165 www.greatgiantfoods.com PT Great Giant Pineapple 3.5 Establishing individual responsib..."
+        },
+        {
+          "chunk_id": "example_policy_p1_c0",
+          "page": 1,
+          "score": 0.4885,
+          "snippet": "Page 1 Office: Sequis Tower Level 39 \u2013 40 Jl. Jendral Sudirman Kav. 71 Jakarta 12190 Plantation & Factory: Terbanggi Besar Km. 77 Lampung Tengah 34165 www.greatgiantfoods.com PT Great Giant Pineapple Information Security Policy 1. Purpos..."
+        },
+        {
+          "chunk_id": "example_policy_p6_c13",
+          "page": 6,
+          "score": 0.4584,
+          "snippet": "of company information and software should be made and tested for recovery (restore) regularly (at least annually) in accordance with established policies. 10.6.3. Backups of data that are not stored on network servers should be the resp..."
+        }
+      ]
+    },
+    {
+      "file_id": "example_policy",
+      "control_id": "A.5.15",
+      "control_title": "Access control",
+      "compliance_status": "insufficient_evidence",
+      "summary": "The retrieved policy context does not clearly address the specific requirements of ISO/IEC 27001:2022 control A.5.15, such as least privilege, need-to-know, and physical access control.",
+      "evidence": [],
+      "missing_items": [
+        "least privilege",
+        "need-to-know",
+        "physical access control",
+        "alignment with classification"
+      ],
+      "grounding_check": {
+        "grounded": true,
+        "total_quotes": 0,
+        "verified_quotes": 0,
+        "ungrounded_quotes": [],
+        "verification_rate": 1.0,
+        "warnings": []
+      },
+      "retrieval": {
+        "file_id": "example_policy",
+        "detected_control_id": "A.5.15",
+        "routing_method": "explicit",
+        "top_k": 5,
+        "chunks_retrieved": 5
+      },
+      "chunks_used": [
+        {
+          "chunk_id": "example_policy_p4_c8",
+          "page": 4,
+          "score": 0.5645,
+          "snippet": "been granted. If they access the system outside their authority will be subjected to diciplinary action / warning letter from referring to HR regualtion. 8.2. Privilege Management 8.2.1. Privilege accounts must be controlled by restricti..."
+        },
+        {
+          "chunk_id": "example_policy_p4_c7",
+          "page": 4,
+          "score": 0.4995,
+          "snippet": "PT Great Giant Pineapple 7.2.4. Company email systems may not be used to create or distribute disturbing or offensive messages, including offensive comments about race, gender, disability, age, sexual orientation, pornography, religious..."
+        },
+        {
+          "chunk_id": "example_policy_p2_c3",
+          "page": 2,
+          "score": 0.4942,
+          "snippet": "to adhere to strict information security standards to protect our data and systems. Third parties must implement security measures that meet or exceed our own policies, including secure data handling, encryption, access controls, and com..."
+        },
+        {
+          "chunk_id": "example_policy_p2_c2",
+          "page": 2,
+          "score": 0.4925,
+          "snippet": "Page 2 Office: Sequis Tower Level 39 \u2013 40 Jl. Jendral Sudirman Kav. 71 Jakarta 12190 Plantation & Factory: Terbanggi Besar Km. 77 Lampung Tengah 34165 www.greatgiantfoods.com PT Great Giant Pineapple 3.5 Establishing individual responsib..."
+        },
+        {
+          "chunk_id": "example_policy_p1_c1",
+          "page": 1,
+          "score": 0.4724,
+          "snippet": "a breakdown/damage. 2. Scope This policy applies to all Great Giant Pineapple business units. 3. Information Security Policy 3.1. Management Instructions The company's information security policy must be established, approved by executiv..."
+        }
+      ]
+    },
+    {
+      "file_id": "example_policy",
+      "control_id": "A.5.24",
+      "control_title": "Information security incident management planning and preparation",
+      "compliance_status": "insufficient_evidence",
+      "summary": "The policy context references a defined response protocol and incident reporting to authorities, but lacks evidence of a formal incident response plan with defined roles and escalation paths, and does not demonstrate that incident response procedures are periodically tested as required by control A.5.24.",
+      "evidence": [],
+      "missing_items": [
+        "Formal incident response plan with defined roles and escalation paths",
+        "Evidence that incident response procedures are communicated and periodically tested"
+      ],
+      "grounding_check": {
+        "grounded": true,
+        "total_quotes": 0,
+        "verified_quotes": 0,
+        "ungrounded_quotes": [],
+        "verification_rate": 1.0,
+        "warnings": []
+      },
+      "retrieval": {
+        "file_id": "example_policy",
+        "detected_control_id": "A.5.24",
+        "routing_method": "explicit",
+        "top_k": 5,
+        "chunks_retrieved": 5
+      },
+      "chunks_used": [
+        {
+          "chunk_id": "example_policy_p2_c3",
+          "page": 2,
+          "score": 0.6197,
+          "snippet": "to adhere to strict information security standards to protect our data and systems. Third parties must implement security measures that meet or exceed our own policies, including secure data handling, encryption, access controls, and com..."
+        },
+        {
+          "chunk_id": "example_policy_p1_c1",
+          "page": 1,
+          "score": 0.6058,
+          "snippet": "a breakdown/damage. 2. Scope This policy applies to all Great Giant Pineapple business units. 3. Information Security Policy 3.1. Management Instructions The company's information security policy must be established, approved by executiv..."
+        },
+        {
+          "chunk_id": "example_policy_p2_c2",
+          "page": 2,
+          "score": 0.5544,
+          "snippet": "Page 2 Office: Sequis Tower Level 39 \u2013 40 Jl. Jendral Sudirman Kav. 71 Jakarta 12190 Plantation & Factory: Terbanggi Besar Km. 77 Lampung Tengah 34165 www.greatgiantfoods.com PT Great Giant Pineapple 3.5 Establishing individual responsib..."
+        },
+        {
+          "chunk_id": "example_policy_p6_c13",
+          "page": 6,
+          "score": 0.511,
+          "snippet": "of company information and software should be made and tested for recovery (restore) regularly (at least annually) in accordance with established policies. 10.6.3. Backups of data that are not stored on network servers should be the resp..."
+        },
+        {
+          "chunk_id": "example_policy_p1_c0",
+          "page": 1,
+          "score": 0.4681,
+          "snippet": "Page 1 Office: Sequis Tower Level 39 \u2013 40 Jl. Jendral Sudirman Kav. 71 Jakarta 12190 Plantation & Factory: Terbanggi Besar Km. 77 Lampung Tengah 34165 www.greatgiantfoods.com PT Great Giant Pineapple Information Security Policy 1. Purpos..."
+        }
+      ]
+    },
+    {
+      "file_id": "example_policy",
+      "control_id": "A.6.3",
+      "control_title": "Information security awareness, education and training",
+      "compliance_status": "insufficient_evidence",
+      "summary": "The retrieved policy context does not explicitly address control A.6.3 requirements, including mandatory security awareness training upon hire and annually, or role-specific training for technical, administrative, and privileged staff.",
+      "evidence": [],
+      "missing_items": [
+        "Mandatory security awareness training upon hire and annually thereafter",
+        "Role-specific security training for technical, administrative, and privileged staff"
+      ],
+      "grounding_check": {
+        "grounded": true,
+        "total_quotes": 0,
+        "verified_quotes": 0,
+        "ungrounded_quotes": [],
+        "verification_rate": 1.0,
+        "warnings": []
+      },
+      "retrieval": {
+        "file_id": "example_policy",
+        "detected_control_id": "A.6.3",
+        "routing_method": "explicit",
+        "top_k": 5,
+        "chunks_retrieved": 5
+      },
+      "chunks_used": [
+        {
+          "chunk_id": "example_policy_p2_c3",
+          "page": 2,
+          "score": 0.5928,
+          "snippet": "to adhere to strict information security standards to protect our data and systems. Third parties must implement security measures that meet or exceed our own policies, including secure data handling, encryption, access controls, and com..."
+        },
+        {
+          "chunk_id": "example_policy_p2_c2",
+          "page": 2,
+          "score": 0.5654,
+          "snippet": "Page 2 Office: Sequis Tower Level 39 \u2013 40 Jl. Jendral Sudirman Kav. 71 Jakarta 12190 Plantation & Factory: Terbanggi Besar Km. 77 Lampung Tengah 34165 www.greatgiantfoods.com PT Great Giant Pineapple 3.5 Establishing individual responsib..."
+        },
+        {
+          "chunk_id": "example_policy_p1_c1",
+          "page": 1,
+          "score": 0.4995,
+          "snippet": "a breakdown/damage. 2. Scope This policy applies to all Great Giant Pineapple business units. 3. Information Security Policy 3.1. Management Instructions The company's information security policy must be established, approved by executiv..."
+        },
+        {
+          "chunk_id": "example_policy_p6_c13",
+          "page": 6,
+          "score": 0.4777,
+          "snippet": "of company information and software should be made and tested for recovery (restore) regularly (at least annually) in accordance with established policies. 10.6.3. Backups of data that are not stored on network servers should be the resp..."
+        },
+        {
+          "chunk_id": "example_policy_p4_c8",
+          "page": 4,
+          "score": 0.4039,
+          "snippet": "been granted. If they access the system outside their authority will be subjected to diciplinary action / warning letter from referring to HR regualtion. 8.2. Privilege Management 8.2.1. Privilege accounts must be controlled by restricti..."
+        }
+      ]
+    },
+    {
+      "file_id": "example_policy",
+      "control_id": "A.7.1",
+      "control_title": "Physical security perimeters",
+      "compliance_status": "insufficient_evidence",
+      "summary": "The retrieved policy context contains no provisions addressing physical security perimeters, physical boundaries, locked doors, barriers, or the protection of areas containing information and associated assets as required by ISO/IEC 27001:2022 control A.7.1.",
+      "evidence": [],
+      "missing_items": [
+        "Physical boundaries (walls, locked doors, barriers) separating secure areas from public spaces",
+        "Perimeter strength aligned with the sensitivity of hosted assets",
+        "Defined and used security perimeters to protect areas containing information and associated assets"
+      ],
+      "grounding_check": {
+        "grounded": true,
+        "total_quotes": 0,
+        "verified_quotes": 0,
+        "ungrounded_quotes": [],
+        "verification_rate": 1.0,
+        "warnings": []
+      },
+      "retrieval": {
+        "file_id": "example_policy",
+        "detected_control_id": "A.7.1",
+        "routing_method": "explicit",
+        "top_k": 5,
+        "chunks_retrieved": 5
+      },
+      "chunks_used": [
+        {
+          "chunk_id": "example_policy_p2_c3",
+          "page": 2,
+          "score": 0.4909,
+          "snippet": "to adhere to strict information security standards to protect our data and systems. Third parties must implement security measures that meet or exceed our own policies, including secure data handling, encryption, access controls, and com..."
+        },
+        {
+          "chunk_id": "example_policy_p1_c1",
+          "page": 1,
+          "score": 0.473,
+          "snippet": "a breakdown/damage. 2. Scope This policy applies to all Great Giant Pineapple business units. 3. Information Security Policy 3.1. Management Instructions The company's information security policy must be established, approved by executiv..."
+        },
+        {
+          "chunk_id": "example_policy_p2_c2",
+          "page": 2,
+          "score": 0.4682,
+          "snippet": "Page 2 Office: Sequis Tower Level 39 \u2013 40 Jl. Jendral Sudirman Kav. 71 Jakarta 12190 Plantation & Factory: Terbanggi Besar Km. 77 Lampung Tengah 34165 www.greatgiantfoods.com PT Great Giant Pineapple 3.5 Establishing individual responsib..."
+        },
+        {
+          "chunk_id": "example_policy_p5_c10",
+          "page": 5,
+          "score": 0.4116,
+          "snippet": "complexity & lifetime of 90 calendar days. 8.5.2. Two factor authentications such as one time password, smart cards, or challenge response tokens can be used to protect all sensitive information including administrative functions and rem..."
+        },
+        {
+          "chunk_id": "example_policy_p6_c13",
+          "page": 6,
+          "score": 0.4054,
+          "snippet": "of company information and software should be made and tested for recovery (restore) regularly (at least annually) in accordance with established policies. 10.6.3. Backups of data that are not stored on network servers should be the resp..."
+        }
+      ]
+    },
+    {
+      "file_id": "example_policy",
+      "control_id": "A.8.5",
+      "control_title": "Secure authentication",
+      "compliance_status": "partially_compliant",
+      "summary": "The policy references two-factor authentication for sensitive information, administrative functions, and remote access, and requires remote access through secure authenticated methods, but it uses permissive language ('can be used') rather than enforcement, and does not address cloud consoles, session management, brute-force lockouts, or secure credential transmission.",
+      "evidence": [
+        {
+          "quote": "8.5.2. Two factor authentications such as one time password, smart cards, or challenge response tokens can be used to protect all sensitive information including administrative functions and remote access to assets including network.",
+          "chunk_id": "example_policy_p5_c9",
+          "page": 5,
+          "verified": true,
+          "match_type": "exact"
+        },
+        {
+          "quote": "8.4.4. Remote access to information systems and network resources (switches, routers, computers, etc.) is only permitted through secure, authenticated and centrally managed access methods.",
+          "chunk_id": "example_policy_p4_c8",
+          "page": 4,
+          "verified": true,
+          "match_type": "exact"
+        },
+        {
+          "quote": "8.3.1. The provision of secret authentication information must be controlled through a formal management process.",
+          "chunk_id": "example_policy_p4_c8",
+          "page": 4,
+          "verified": true,
+          "match_type": "exact"
+        }
+      ],
+      "missing_items": [
+        "MFA is not enforced (policy states it 'can be used' rather than 'must be enforced') for remote access, cloud consoles, and privileged accounts",
+        "Cloud consoles are not addressed",
+        "Strong session management is not addressed",
+        "Brute-force lockouts are not addressed",
+        "Secure credential transmission is not explicitly addressed"
+      ],
+      "grounding_check": {
+        "grounded": true,
+        "total_quotes": 3,
+        "verified_quotes": 3,
+        "ungrounded_quotes": [],
+        "verification_rate": 1.0,
+        "warnings": []
+      },
+      "retrieval": {
+        "file_id": "example_policy",
+        "detected_control_id": "A.8.5",
+        "routing_method": "explicit",
+        "top_k": 5,
+        "chunks_retrieved": 5
+      },
+      "chunks_used": [
+        {
+          "chunk_id": "example_policy_p5_c10",
+          "page": 5,
+          "score": 0.5199,
+          "snippet": "complexity & lifetime of 90 calendar days. 8.5.2. Two factor authentications such as one time password, smart cards, or challenge response tokens can be used to protect all sensitive information including administrative functions and rem..."
+        },
+        {
+          "chunk_id": "example_policy_p4_c8",
+          "page": 4,
+          "score": 0.5081,
+          "snippet": "been granted. If they access the system outside their authority will be subjected to diciplinary action / warning letter from referring to HR regualtion. 8.2. Privilege Management 8.2.1. Privilege accounts must be controlled by restricti..."
+        },
+        {
+          "chunk_id": "example_policy_p1_c1",
+          "page": 1,
+          "score": 0.4916,
+          "snippet": "a breakdown/damage. 2. Scope This policy applies to all Great Giant Pineapple business units. 3. Information Security Policy 3.1. Management Instructions The company's information security policy must be established, approved by executiv..."
+        },
+        {
+          "chunk_id": "example_policy_p5_c9",
+          "page": 5,
+          "score": 0.4556,
+          "snippet": "Page 5 Office: Sequis Tower Level 39 \u2013 40 Jl. Jendral Sudirman Kav. 71 Jakarta 12190 Plantation & Factory: Terbanggi Besar Km. 77 Lampung Tengah 34165 www.greatgiantfoods.com PT Great Giant Pineapple 8.4.4.1. For teleworking and mobile w..."
+        },
+        {
+          "chunk_id": "example_policy_p2_c3",
+          "page": 2,
+          "score": 0.426,
+          "snippet": "to adhere to strict information security standards to protect our data and systems. Third parties must implement security measures that meet or exceed our own policies, including secure data handling, encryption, access controls, and com..."
+        }
+      ]
+    },
+    {
+      "file_id": "example_policy",
+      "control_id": "A.8.13",
+      "control_title": "Information backup",
+      "compliance_status": "partially_compliant",
+      "summary": "The policy context requires backup copies to be made and tested for recovery at least annually, and defines backup frequency (at least weekly). However, it does not address automated encrypted backups or off-site/immutable storage, nor backup copies of systems.",
+      "evidence": [
+        {
+          "quote": "The backup process is run at least once a week, or more frequently, based on the sensitivity of the data.",
+          "chunk_id": "example_policy_p6_c12",
+          "page": 6,
+          "verified": true,
+          "match_type": "exact"
+        },
+        {
+          "quote": "Backup copies of company information and software should be made and tested for recovery (restore) regularly (at least annually) in accordance with established policies.",
+          "chunk_id": "example_policy_p6_c12",
+          "page": 6,
+          "verified": true,
+          "match_type": "exact"
+        }
+      ],
+      "missing_items": [
+        "Automated backups",
+        "Encrypted backups",
+        "Off-site storage",
+        "Immutable storage",
+        "Backup copies of systems"
+      ],
+      "grounding_check": {
+        "grounded": true,
+        "total_quotes": 2,
+        "verified_quotes": 2,
+        "ungrounded_quotes": [],
+        "verification_rate": 1.0,
+        "warnings": []
+      },
+      "retrieval": {
+        "file_id": "example_policy",
+        "detected_control_id": "A.8.13",
+        "routing_method": "explicit",
+        "top_k": 5,
+        "chunks_retrieved": 5
+      },
+      "chunks_used": [
+        {
+          "chunk_id": "example_policy_p6_c13",
+          "page": 6,
+          "score": 0.551,
+          "snippet": "of company information and software should be made and tested for recovery (restore) regularly (at least annually) in accordance with established policies. 10.6.3. Backups of data that are not stored on network servers should be the resp..."
+        },
+        {
+          "chunk_id": "example_policy_p3_c5",
+          "page": 3,
+          "score": 0.4501,
+          "snippet": "all data and software must be deleted. Clearing data such as formatting or deleting information removes information from storage media in a manner that renders it unreadable unless special utility software or techniques are used to recov..."
+        },
+        {
+          "chunk_id": "example_policy_p1_c1",
+          "page": 1,
+          "score": 0.4496,
+          "snippet": "a breakdown/damage. 2. Scope This policy applies to all Great Giant Pineapple business units. 3. Information Security Policy 3.1. Management Instructions The company's information security policy must be established, approved by executiv..."
+        },
+        {
+          "chunk_id": "example_policy_p2_c3",
+          "page": 2,
+          "score": 0.4244,
+          "snippet": "to adhere to strict information security standards to protect our data and systems. Third parties must implement security measures that meet or exceed our own policies, including secure data handling, encryption, access controls, and com..."
+        },
+        {
+          "chunk_id": "example_policy_p6_c12",
+          "page": 6,
+          "score": 0.4047,
+          "snippet": "Page 6 Office: Sequis Tower Level 39 \u2013 40 Jl. Jendral Sudirman Kav. 71 Jakarta 12190 Plantation & Factory: Terbanggi Besar Km. 77 Lampung Tengah 34165 www.greatgiantfoods.com PT Great Giant Pineapple 10.4. System Environment Separation 1..."
+        }
+      ]
+    },
+    {
+      "file_id": "example_policy",
+      "control_id": "A.8.24",
+      "control_title": "Use of cryptography",
+      "compliance_status": "insufficient_evidence",
+      "summary": "The retrieved policy context mentions general security measures and references to encryption but does not specify approved encryption algorithms, key lengths, or key management procedures required by control A.8.24.",
+      "evidence": [],
+      "missing_items": [
+        "Approved encryption algorithms and minimum key lengths (e.g., AES-256, TLS 1.2/1.3) protecting data at rest and in transit",
+        "Cryptographic key generation, storage, rotation, and revocation procedures enforced"
+      ],
+      "grounding_check": {
+        "grounded": true,
+        "total_quotes": 0,
+        "verified_quotes": 0,
+        "ungrounded_quotes": [],
+        "verification_rate": 1.0,
+        "warnings": []
+      },
+      "retrieval": {
+        "file_id": "example_policy",
+        "detected_control_id": "A.8.24",
+        "routing_method": "explicit",
+        "top_k": 5,
+        "chunks_retrieved": 5
+      },
+      "chunks_used": [
+        {
+          "chunk_id": "example_policy_p1_c1",
+          "page": 1,
+          "score": 0.487,
+          "snippet": "a breakdown/damage. 2. Scope This policy applies to all Great Giant Pineapple business units. 3. Information Security Policy 3.1. Management Instructions The company's information security policy must be established, approved by executiv..."
+        },
+        {
+          "chunk_id": "example_policy_p2_c3",
+          "page": 2,
+          "score": 0.4711,
+          "snippet": "to adhere to strict information security standards to protect our data and systems. Third parties must implement security measures that meet or exceed our own policies, including secure data handling, encryption, access controls, and com..."
+        },
+        {
+          "chunk_id": "example_policy_p6_c13",
+          "page": 6,
+          "score": 0.4559,
+          "snippet": "of company information and software should be made and tested for recovery (restore) regularly (at least annually) in accordance with established policies. 10.6.3. Backups of data that are not stored on network servers should be the resp..."
+        },
+        {
+          "chunk_id": "example_policy_p2_c2",
+          "page": 2,
+          "score": 0.4506,
+          "snippet": "Page 2 Office: Sequis Tower Level 39 \u2013 40 Jl. Jendral Sudirman Kav. 71 Jakarta 12190 Plantation & Factory: Terbanggi Besar Km. 77 Lampung Tengah 34165 www.greatgiantfoods.com PT Great Giant Pineapple 3.5 Establishing individual responsib..."
+        },
+        {
+          "chunk_id": "example_policy_p5_c10",
+          "page": 5,
+          "score": 0.4458,
+          "snippet": "complexity & lifetime of 90 calendar days. 8.5.2. Two factor authentications such as one time password, smart cards, or challenge response tokens can be used to protect all sensitive information including administrative functions and rem..."
+        }
+      ]
+    }
+  ]
+}

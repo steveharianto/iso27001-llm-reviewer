@@ -131,6 +131,7 @@
     .dot.ok { background: var(--ok); }
     .dot.warn { background: var(--partial); }
     .dot.err { background: var(--fail); }
+    .dot.preview { background: var(--neutral); }
 
     .text-btn {
       font-family: var(--mono);
@@ -1018,6 +1019,7 @@
     let uploadedPolicies = [];
     let controlsById = {};
     let activeFileId = null;
+    let previewMode = false;
     let progressTimer = null;
     let progressStartMs = 0;
     let currentAbort = null;
@@ -1100,15 +1102,50 @@
 
     async function loadHealth() {
       const badge = document.getElementById("apiHealthBadge");
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 3500);
       try {
-        const res = await fetch(`${baseUrl}/health`);
+        const res = await fetch(`${baseUrl}/health`, { signal: ctrl.signal });
         if (!res.ok) throw new Error("Unhealthy");
         const data = await res.json();
+        previewMode = false;
         const dotCls = data.llm_configured ? "ok" : "warn";
         const label = data.llm_configured ? data.model : "API key missing";
         badge.innerHTML = `<span class="dot ${dotCls}"></span><span>${escapeHtml(label)}</span>`;
+        return true;
       } catch (_) {
         badge.innerHTML = `<span class="dot err"></span><span>API offline</span>`;
+        return false;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function loadStaticFallback() {
+      const badge = document.getElementById("apiHealthBadge");
+      try {
+        const res = await fetch("./sample_audit.json");
+        if (!res.ok) throw new Error("No sample audit");
+        const data = await res.json();
+        previewMode = true;
+
+        badge.innerHTML = `<span class="dot preview"></span><span>Static preview</span>`;
+        uploadedPolicies = [{
+          file_id: data.file_id || "example_policy",
+          filename: data.filename || "example_policy.pdf",
+          page_count: data.page_count || 7,
+          n_chunks: data.n_chunks || 15,
+        }];
+        activeFileId = uploadedPolicies[0].file_id;
+        renderPolicyStrip();
+        renderPolicyList();
+
+        renderAuditResponse(data);
+        document.getElementById("queryResultRaw").textContent = JSON.stringify(data, null, 2);
+        setStatus("Showing cached audit — click API to connect a live backend.");
+      } catch (_) {
+        document.getElementById("activePolicyName").textContent = "API unreachable";
+        document.getElementById("activePolicyMeta").textContent = "";
       }
     }
 
@@ -1415,6 +1452,11 @@
     }
 
     async function runQuery() {
+      if (previewMode) {
+        setStatus("Static preview active — click API to connect a live backend.", true);
+        document.getElementById("apiBar").classList.add("open");
+        return;
+      }
       if (!activeFileId) {
         setStatus("Upload a policy PDF first.", true);
         toggleDrawer(true);
@@ -1590,6 +1632,11 @@
     }
 
     async function runAudit() {
+      if (previewMode) {
+        setStatus("Static preview active — click API to connect a live backend.", true);
+        document.getElementById("apiBar").classList.add("open");
+        return;
+      }
       if (!activeFileId) {
         setStatus("Upload a policy PDF first.", true);
         toggleDrawer(true);
@@ -1675,15 +1722,19 @@
         btn.setAttribute("aria-expanded", String(open));
       });
 
-      document.getElementById("apiSaveBtn").addEventListener("click", () => {
+      document.getElementById("apiSaveBtn").addEventListener("click", async () => {
         const next = document.getElementById("apiBaseInput").value.trim().replace(/\/+$/, "");
         if (!next) return;
         baseUrl = next;
         localStorage.setItem("iso_api_base", baseUrl);
         document.getElementById("apiBar").classList.remove("open");
-        loadHealth();
-        loadControls();
-        loadDocuments();
+        setStatus("");
+        const online = await loadHealth();
+        if (online) {
+          await Promise.all([loadControls(), loadDocuments()]);
+        } else {
+          await loadStaticFallback();
+        }
       });
 
       document.getElementById("drawerToggleBtn").addEventListener("click", () => toggleDrawer());
@@ -1708,9 +1759,14 @@
         }
       });
 
-      loadHealth();
-      loadControls();
-      loadDocuments();
+      (async () => {
+        const online = await loadHealth();
+        if (online) {
+          await Promise.all([loadControls(), loadDocuments()]);
+        } else {
+          await loadStaticFallback();
+        }
+      })();
     });
   </script>
 </body>
