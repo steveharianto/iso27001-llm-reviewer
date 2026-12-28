@@ -4,7 +4,19 @@ Production-grade Retrieval-Augmented Generation (RAG) service for ISO/IEC 27001:
 
 ---
 
-## Key Engineering Highlights
+## Demo Preview
+
+**Workbench:** auto-selected policy strip, control override, preset prompts, and single-click review or 8-control audit.
+
+![ISO 27001 Reviewer workbench](docs/demo-workbench.png)
+
+**Assessment Result (`A.8.5`):** structured compliance verdict, grounding verification stamp, summary, and missing gaps.
+
+![ISO 27001 Reviewer A.8.5 assessment result](docs/demo-review.png)
+
+---
+
+## Highlights
 
 - **Zero Cross-Document Leakage:** Every ChromaDB query enforces explicit `where={"file_id": ...}` metadata filtering, pre-validates document existence (returning HTTP `404` when missing), and applies a defensive post-filter before passing chunks to the LLM.
 - **Unified Embedding Pipeline:** Ingestion (`SentenceTransformerEmbedder.embed_texts`) and retrieval (`SentenceTransformerEmbedder.embed_query`) share the exact same normalized `sentence-transformers/all-MiniLM-L6-v2` vector space via `query_embeddings`.
